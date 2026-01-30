@@ -26,10 +26,13 @@ func limit_angle_between(from: Vector2, to: Vector2, max_angle: float) -> Vector
 func _process(delta: float) -> void:
   head.global_position += movement_direction.normalized() * head_speed * delta
 
-  if Input.is_action_pressed("left"):
-    movement_direction = movement_direction.rotated(-turn_speed * delta)
-  if Input.is_action_pressed("right"):
-    movement_direction = movement_direction.rotated(turn_speed * delta)
+  var input_direction: Vector2 = Vector2(
+    Input.get_axis("left", "right"),
+    Input.get_axis("up", "down"),
+  )
+  
+  if input_direction.length() > 0: 
+    movement_direction = movement_direction.move_toward(input_direction.normalized(), delta * turn_speed)
 
   var previous: Node2D = head
   for i in range(segment_count):
