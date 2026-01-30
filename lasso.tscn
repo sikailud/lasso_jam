@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://byit7nrw8r4sv"]
+
+[ext_resource type="Script" uid="uid://82tn3xlmof4y" path="res://lasso.gd" id="1_rj0bj"]
+
+[node name="Lasso" type="Node2D" unique_id=889934281]
+script = ExtResource("1_rj0bj")
+
+[node name="Head" type="Node2D" parent="." unique_id=1515101622]
+
+[node name="Camera2D" type="Camera2D" parent="Head" unique_id=1487775258]
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="Body" type="Node2D" parent="." unique_id=1034887197]
