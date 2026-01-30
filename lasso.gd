@@ -3,6 +3,7 @@ extends Node2D
 @export var head_speed: float = 300.0
 @export var segment_count: int = 80
 @export var spacing: float = 20.0
+@export var turn_speed: float = 2.5
 
 @onready var body: Node2D = $Body
 @onready var head: Node2D = $Head
@@ -24,6 +25,11 @@ func limit_angle_between(from: Vector2, to: Vector2, max_angle: float) -> Vector
 
 func _process(delta: float) -> void:
   head.global_position += movement_direction.normalized() * head_speed * delta
+
+  if Input.is_action_pressed("left"):
+    movement_direction = movement_direction.rotated(-turn_speed * delta)
+  if Input.is_action_pressed("right"):
+    movement_direction = movement_direction.rotated(turn_speed * delta)
 
   var previous: Node2D = head
   for i in range(segment_count):
