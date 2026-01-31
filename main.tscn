@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://brc7tkecr8s0i"]
 
-[ext_resource type="Script" uid="uid://b6qs24p2butrs" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://byit7nrw8r4sv" path="res://lasso.tscn" id="1_ig7tw"]
 
 [node name="Main" type="Node2D" unique_id=1294302721]
-script = ExtResource("1_0xm2m")
 
 [node name="Lasso" parent="." unique_id=889934281 instance=ExtResource("1_ig7tw")]
-position = Vector2(647, 1045)
+position = Vector2(684, 661)

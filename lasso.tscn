@@ -1,12 +1,28 @@
 [gd_scene format=3 uid="uid://byit7nrw8r4sv"]
 
 [ext_resource type="Script" uid="uid://82tn3xlmof4y" path="res://lasso.gd" id="1_rj0bj"]
+[ext_resource type="Shader" uid="uid://bx047540jc23t" path="res://lasso.gdshader" id="2_vbqau"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vbqau"]
+shader = ExtResource("2_vbqau")
+shader_parameter/scroll_speed = 3.0
+shader_parameter/color_1 = Color(0, 0, 0, 1)
+shader_parameter/color_2 = Color(1, 1, 1, 1)
+shader_parameter/stripe_width = 0.8
+shader_parameter/twist_amount = 3.0
 
 [node name="Lasso" type="Node2D" unique_id=889934281]
 script = ExtResource("1_rj0bj")
-
-[node name="Body" type="Node2D" parent="." unique_id=2039610775]
+segment_count = 120
+segment_spacing = 2
+collision_radius = 5.0
+snap_distance = 20.0
 
 [node name="Head" type="Node2D" parent="." unique_id=1026536836]
 
-[node name="Camera2D" type="Camera2D" parent="Head" unique_id=214583596]
+[node name="Sprite2D" type="Sprite2D" parent="Head" unique_id=120989214]
+scale = Vector2(-0.097643524, 0.2844994)
+
+[node name="Body" type="Line2D" parent="." unique_id=601508475]
+material = SubResource("ShaderMaterial_vbqau")
+texture_mode = 2
