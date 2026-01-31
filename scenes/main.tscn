@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://brc7tkecr8s0i"]
 
+[ext_resource type="Script" uid="uid://duuurl6lhhacs" path="res://scripts/main.gd" id="1_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://byit7nrw8r4sv" path="res://scenes/lasso.tscn" id="1_tbgi4"]
 [ext_resource type="Script" uid="uid://byecmeec4mncb" path="res://scripts/countdown.gd" id="2_tefeu"]
 [ext_resource type="Texture2D" uid="uid://m0pqhtx0h4fv" path="res://textures/green.png" id="3_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://pq28vtd5uhwj" path="res://textures/red.png" id="4_tipki"]
 [ext_resource type="FontFile" uid="uid://blvbxb1qn55ge" path="res://fonts/XiuZhenXiangSuTi.ttf" id="5_tbgi4"]
-[ext_resource type="Script" uid="uid://qvs75dkoi2tk" path="res://scripts/title.gd" id="5_tefeu"]
+[ext_resource type="Script" path="res://scripts/title.gd" id="5_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bmya58hofnygu" path="res://scenes/cir.tscn" id="8_tipki"]
 
 [sub_resource type="Theme" id="Theme_tbgi4"]
 default_font = ExtResource("5_tbgi4")
@@ -15,6 +17,7 @@ default_font_size = 120
 size = Vector2(226, 108)
 
 [node name="Main" type="Node2D" unique_id=1294302721]
+script = ExtResource("1_o6xl0")
 
 [node name="CountdownContainer" type="BoxContainer" parent="." unique_id=841238679]
 offset_left = -28.0
@@ -36,6 +39,7 @@ position = Vector2(665, 636)
 segment_spacing = 10
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1420072994]
+visible = false
 
 [node name="Title" type="Control" parent="CanvasLayer" unique_id=693616501]
 layout_mode = 3
@@ -67,5 +71,8 @@ vertical_alignment = 1
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Title/Area2D" unique_id=1412437024]
 position = Vector2(960, 632)
 shape = SubResource("RectangleShape2D_tbgi4")
+
+[node name="Cir" parent="." unique_id=944779128 instance=ExtResource("8_tipki")]
+position = Vector2(822, 550)
 
 [connection signal="body_entered" from="CanvasLayer/Title/Area2D" to="CanvasLayer/Title" method="_on_area_2d_body_entered"]
