@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://byit7nrw8r4sv"]
 
-[ext_resource type="Script" uid="uid://82tn3xlmof4y" path="res://lasso.gd" id="1_rj0bj"]
+[ext_resource type="Script" uid="uid://82tn3xlmof4y" path="res://scripts/lasso.gd" id="1_rj0bj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rj0bj"]
 radius = 3.0
@@ -9,8 +9,10 @@ radius = 3.0
 script = ExtResource("1_rj0bj")
 
 [node name="Head" type="CharacterBody2D" parent="." unique_id=1577729072 groups=["player"]]
+z_index = 99
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Head" unique_id=695494811]
 shape = SubResource("CircleShape2D_rj0bj")
 
 [node name="Body" type="Line2D" parent="." unique_id=601508475]
+z_index = 99
