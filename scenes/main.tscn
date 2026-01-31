@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://m0pqhtx0h4fv" path="res://textures/green.png" id="3_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://pq28vtd5uhwj" path="res://textures/red.png" id="4_tipki"]
 [ext_resource type="FontFile" uid="uid://blvbxb1qn55ge" path="res://fonts/XiuZhenXiangSuTi.ttf" id="5_tbgi4"]
-[ext_resource type="Script" path="res://scripts/title.gd" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bmya58hofnygu" path="res://scenes/cir.tscn" id="8_tipki"]
 
 [sub_resource type="Theme" id="Theme_tbgi4"]
@@ -46,7 +45,6 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("5_tefeu")
 
 [node name="Label" type="Label" parent="CanvasLayer/Title" unique_id=1337935927]
 layout_mode = 1

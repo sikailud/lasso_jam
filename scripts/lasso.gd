@@ -87,6 +87,13 @@ func process_lasso(_delta: float) -> void:
         add_segment(5)
   )
 
+  area.area_entered.connect(
+    func(a: Area2D) -> void:
+      if a.is_in_group("enemy"):
+        a.queue_free()
+        add_segment(5)
+  )
+
   area.body_exited.connect(
     func(_b: Node2D) -> void:
       area.player_exited = true
