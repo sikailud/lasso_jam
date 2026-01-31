@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bc142jiym84qp"]
+
+[ext_resource type="Script" uid="uid://bwpc5my6pcvun" path="res://scripts/cir_budong.gd" id="1_4effk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4effk"]
+size = Vector2(40, 40)
+
+[node name="Cir" type="Area2D" unique_id=944779128 groups=["enemy"]]
+script = ExtResource("1_4effk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2117636138]
+shape = SubResource("RectangleShape2D_4effk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1488009036]
+offset_left = -20.0
+offset_top = -20.000002
+offset_right = 15.564468
+offset_bottom = 14.690329
+scale = Vector2(1.124718, 1.1530591)
+color = Color(0, 0.39825615, 0.7993494, 1)

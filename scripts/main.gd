@@ -2,7 +2,10 @@ extends Node2D
 
 @onready var levels: Array[PackedScene] = [
   preload("res://levels/level_1.tscn"),
-  preload("res://levels/level_2.tscn")
+  preload("res://levels/level_2.tscn"),
+  preload("res://levels/level_3.tscn"),
+  preload("res://levels/level_4.tscn"),
+  preload("res://levels/level_5.tscn")
 ]
 
 var current_level: int = 0

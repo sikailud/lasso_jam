@@ -1,33 +1,11 @@
 [gd_scene format=3 uid="uid://3cld6nd6qlm7"]
 
-[sub_resource type="GDScript" id="GDScript_74m24"]
-script/source = "extends Area2D
+[ext_resource type="Script" uid="uid://cu0r4wq82m3ue" path="res://scripts/gro.gd" id="1_qvkhg"]
 
-@export var initial_size: float = 20.0
-@export var grow_speed: float = 3.0
-
-@onready var colli: CollisionShape2D = $CollisionShape2D
-
-var size: float = initial_size
-
-func _ready() -> void:
-  body_entered.connect(_on_body_entered)
-  colli.shape.radius = initial_size
-
-func _on_body_entered(body: Node2D) -> void:
-  if body.is_in_group(\"player\"):
-    body.kill()
-
-func _process(delta: float) -> void:
-  size += grow_speed * delta
-  colli.shape.radius = size
-"
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_svfu5"]
-radius = 25.079872
+[sub_resource type="CircleShape2D" id="CircleShape2D_74m24"]
 
 [node name="Gro" type="Area2D" unique_id=944779128 groups=["enemy"]]
-script = SubResource("GDScript_74m24")
+script = ExtResource("1_qvkhg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2117636138]
-shape = SubResource("CircleShape2D_svfu5")
+shape = SubResource("CircleShape2D_74m24")

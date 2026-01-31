@@ -24,11 +24,11 @@ var segments: PackedVector2Array
 var is_alive: bool = true
 var is_invincible: bool = false
 var invincible_time: float = 1.0
-# var body_collider: Area2D
+var body_collider: Area2D
 
 func _ready() -> void:
   Global.player = self
-  # body_collider = Area2D.new()
+  body_collider = Area2D.new()
   generate_body()
 
 func _process(delta: float) -> void:
@@ -48,6 +48,17 @@ func _process(delta: float) -> void:
 func generate_body() -> void:
   body.width = collision_radius * 1.2
   body.joint_mode = Line2D.LINE_JOINT_SHARP
+
+  body_collider = Area2D.new()
+  body_collider.add_to_group("player")
+  body_collider.collision_layer = 2
+  body_collider.collision_mask = 0
+  body_collider.area_entered.connect(func (a: Area2D) -> void:
+    if a.is_in_group("enemy"):
+      remove_segment(4)
+  )
+
+  add_child(body_collider)
   
   var spacing_distance: float = 2.0
   for i: int in range(segment_count * segment_spacing + 10):
@@ -61,6 +72,11 @@ func generate_body() -> void:
       segments[i] = position_history[history_index]
     else:
       segments[i] = Vector2.ZERO
+    var collision_shape := CollisionShape2D.new()
+    var circle := CircleShape2D.new()
+    circle.radius = collision_radius
+    collision_shape.shape = circle
+    body_collider.add_child(collision_shape)
 
 func update_position_history() -> void:
   position_history.push_front(head.global_position)
@@ -129,12 +145,15 @@ func process_lasso(_delta: float) -> void:
 
   area.add_child(visual)
 
-  is_invincible = true
-  var invicible_timer: SceneTreeTimer = get_tree().create_timer(invincible_time)
-  invicible_timer.timeout.connect(func() -> void: is_invincible = false)
+  invi(invincible_time)
   
   add_child(area)
   current_state = State.SNAKE
+
+func invi(time: float) -> void:
+  is_invincible = true
+  var invicible_timer: SceneTreeTimer = get_tree().create_timer(time)
+  invicible_timer.timeout.connect(func() -> void: is_invincible = false)
 
 func check_self_collision() -> bool:
   var skip_segments: int = 4
@@ -188,6 +207,14 @@ func add_segment(count: int) -> void:
     
     segments.push_back(new_position)
     segment_count += 1
+ 
+    # Add new collision shape for this segment
+    var collision_shape = CollisionShape2D.new()
+    var circle = CircleShape2D.new()
+    circle.radius = collision_radius
+    collision_shape.shape = circle
+    collision_shape.global_position = new_position
+    body_collider.add_child(collision_shape)
   
   # Ensure position history is large enough for all segments
   _ensure_history_size()
@@ -198,14 +225,24 @@ func remove_segment(count: int) -> void:
   var segments_to_remove: int = mini(count, segment_count - 1)  # Keep at least 1 segment
   
   for i in range(segments_to_remove):
+    # Remove the last segment
     segments.remove_at(segments.size() - 1)
     segment_count -= 1
+    
+    # Remove the corresponding collision shape
+    var collision_shapes = body_collider.get_children()
+    if collision_shapes.size() > 0:
+      var last_collision = collision_shapes[collision_shapes.size() - 1]
+      body_collider.remove_child(last_collision)
+      last_collision.queue_free()
 
-  var particle: GPUParticles2D = vanish_particle.instantiate()
-  add_child(particle)
-  particle.global_position = segments[-1]
-  particle.emitting = true
-  particle.show()
+  # Show particle effect at the new tail position
+  if segments.size() > 0:
+    var particle: GPUParticles2D = vanish_particle.instantiate()
+    add_child(particle)
+    particle.global_position = segments[-1]
+    particle.emitting = true
+    particle.show()
 
   # Optionally trim position history to save memory
   _trim_history()
@@ -227,8 +264,14 @@ func _trim_history() -> void:
 func apply_cosmetics() -> void:
   body.clear_points() 
   body.add_point(body.to_local(head.global_position))
+
+  var collision_shapes = body_collider.get_children()
+
   for i: int in range(segments.size()):
     var history_index: int = (i + 1) * segment_spacing
     if history_index < position_history.size():
       segments[i] = position_history[history_index]
     body.add_point(body.to_local(segments[i]))
+
+    if i < collision_shapes.size():
+      collision_shapes[i].global_position = segments[i]

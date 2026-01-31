@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b6debcvijqio1"]
 
 [ext_resource type="PackedScene" uid="uid://bmya58hofnygu" path="res://scenes/cir.tscn" id="1_vn7o3"]
+[ext_resource type="PackedScene" uid="uid://3cld6nd6qlm7" path="res://scenes/gro.tscn" id="2_jirdo"]
+[ext_resource type="PackedScene" uid="uid://bc142jiym84qp" path="res://scenes/cir_budong.tscn" id="3_bt44k"]
 
 [node name="Level1" type="Node2D" unique_id=523905228]
 
@@ -24,3 +26,18 @@ position = Vector2(717, 867)
 
 [node name="Cir7" parent="." unique_id=1757428045 instance=ExtResource("1_vn7o3")]
 position = Vector2(413, 311)
+
+[node name="Gro" parent="." unique_id=1850279943 instance=ExtResource("2_jirdo")]
+position = Vector2(672, 491)
+
+[node name="Cir8" parent="." unique_id=1850544118 instance=ExtResource("3_bt44k")]
+position = Vector2(409, 874)
+
+[node name="Cir9" parent="." unique_id=707090389 instance=ExtResource("3_bt44k")]
+position = Vector2(708, 673)
+
+[node name="Cir10" parent="." unique_id=758915462 instance=ExtResource("3_bt44k")]
+position = Vector2(879, 229)
+
+[node name="Cir11" parent="." unique_id=1457263901 instance=ExtResource("3_bt44k")]
+position = Vector2(1258, 896)

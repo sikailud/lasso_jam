@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bmya58hofnygu"]
 
-[ext_resource type="Script" uid="uid://bwpc5my6pcvun" path="res://scripts/cir.gd" id="1_6duic"]
+[ext_resource type="Script" uid="uid://bityccdd54rh8" path="res://scripts/cir.gd" id="1_6duic"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6duic"]
 size = Vector2(38, 40)
