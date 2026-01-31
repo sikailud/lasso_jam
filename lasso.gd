@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var segment_count: int = 42
+@export var segment_count: int = 89
 @export var segment_spacing: int = 5
 @export var move_speed: float = 200.0
 @export var turn_speed: float = 5.0
@@ -15,16 +15,12 @@ var position_history: Array[Vector2] = []
 var velocity: Vector2 = Vector2.RIGHT
 var is_alive: bool = true
 var segments: PackedVector2Array
+var invincible_time: float = 3.0
 
 func _ready() -> void:
   generate_body()
 
 func _process(delta: float) -> void:
-  if Input.is_action_pressed("down"):
-    current_state = State.LASSO
-  else:
-    current_state = State.SNAKE
-
   if !is_alive: return
   match current_state:
     State.SNAKE:
@@ -32,10 +28,6 @@ func _process(delta: float) -> void:
     State.LASSO:
       process_lasso(delta)
   apply_cosmetics()
-
-func _input(event: InputEvent) -> void:
-  if event is InputEventKey && event.is_released():
-    get_tree().quit()
 
 func generate_body() -> void:
   body.width = collision_radius
@@ -56,27 +48,43 @@ func generate_body() -> void:
     else:
       segments[i] = Vector2.ZERO
 
+func update_position_history() -> void:
+  position_history.push_front(head.global_position)
+  var max_history: int = segment_count * segment_spacing + 10
+  if position_history.size() > max_history:
+    position_history.resize(max_history)
+
 func process_snake(delta: float) -> void:
   var mouse_position: Vector2 = get_global_mouse_position()
   var to_mouse: Vector2 = (mouse_position - head.global_position).normalized()
   velocity = velocity.lerp(to_mouse, turn_speed * delta).normalized()
   head.rotation = velocity.angle()
   head.global_position += velocity * move_speed * delta
-
-  position_history.push_front(head.global_position)
+  update_position_history()
   
-  var max_history: int = segment_count * segment_spacing + 10
-  if position_history.size() > max_history:
-    position_history.resize(max_history)
+  var head_to_tail: Vector2 = segments[-1] - head.global_position
+  if head_to_tail.length() <= 40.0:
+    body.default_color = Color.RED
+    if Input.is_action_just_pressed("down"):
+      current_state = State.LASSO
+  else:
+    body.default_color = Color.BLUE
 
-  if check_self_collision():
-    on_death()
-  pass
+  # if check_self_collision():
+  #   on_death()
+  
+  queue_redraw()
 
 func process_lasso(delta: float) -> void:
-  process_snake(delta)
-  # generate preview
-  
+  var target_position: Vector2 = segments[-1]
+  head.global_position = target_position
+  update_position_history()
+  var area: Area2D = Area2D.new()
+  add_child(area)
+  var collision_polygon: CollisionPolygon2D = CollisionPolygon2D.new()
+  collision_polygon.polygon = body.points.duplicate() 
+  area.add_child(collision_polygon)
+  current_state = State.SNAKE
 
 func check_self_collision() -> bool:
   var skip_segments: int = 4
