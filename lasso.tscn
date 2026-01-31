@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" uid="uid://82tn3xlmof4y" path="res://lasso.gd" id="1_rj0bj"]
 
-[node name="Lasso" type="Node2D" unique_id=889934281]
+[sub_resource type="CircleShape2D" id="CircleShape2D_rj0bj"]
+radius = 3.0
+
+[node name="Lasso" type="Node2D" unique_id=729079496]
 script = ExtResource("1_rj0bj")
 
-[node name="Head" type="Node2D" parent="." unique_id=1026536836]
+[node name="Head" type="CharacterBody2D" parent="." unique_id=1577729072 groups=["player"]]
 
-[node name="Sprite2D" type="Sprite2D" parent="Head" unique_id=120989214]
-scale = Vector2(-0.097643524, 0.2844994)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Head" unique_id=695494811]
+shape = SubResource("CircleShape2D_rj0bj")
 
 [node name="Body" type="Line2D" parent="." unique_id=601508475]

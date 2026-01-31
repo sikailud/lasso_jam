@@ -9,6 +9,8 @@
 
 [node name="Lasso" parent="." unique_id=889934281 instance=ExtResource("1_ig7tw")]
 position = Vector2(669, 636)
+segment_count = 80
+turn_speed = 3.0
 
 [node name="CountdownContainer" type="BoxContainer" parent="." unique_id=841238679]
 offset_left = -28.0

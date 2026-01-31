@@ -5,8 +5,9 @@ extends Node2D
 @export var move_speed: float = 200.0
 @export var turn_speed: float = 5.0
 @export var collision_radius: float = 10.0
+@export var tail_detect_range: float = 50.0
 
-@onready var head: Node2D = $Head
+@onready var head: CharacterBody2D = $Head
 @onready var body: Line2D = $Body
 
 enum State { SNAKE, LASSO }
@@ -15,7 +16,8 @@ var position_history: Array[Vector2] = []
 var velocity: Vector2 = Vector2.RIGHT
 var is_alive: bool = true
 var segments: PackedVector2Array
-var invincible_time: float = 3.0
+var invincible_time: float = 1.0
+var is_invincible: bool = false
 
 func _ready() -> void:
   generate_body()
@@ -30,7 +32,7 @@ func _process(delta: float) -> void:
   apply_cosmetics()
 
 func generate_body() -> void:
-  body.width = collision_radius
+  body.width = collision_radius * 1.2
   body.joint_mode = Line2D.LINE_JOINT_ROUND
   body.begin_cap_mode = Line2D.LINE_CAP_ROUND
   body.end_cap_mode = Line2D.LINE_CAP_ROUND
@@ -63,32 +65,48 @@ func process_snake(delta: float) -> void:
   update_position_history()
   
   var head_to_tail: Vector2 = segments[-1] - head.global_position
-  if head_to_tail.length() <= 40.0:
+  if head_to_tail.length() <= tail_detect_range:
     body.default_color = Color.RED
-    if Input.is_action_just_pressed("down"):
+    if Input.is_action_pressed("down"):
       current_state = State.LASSO
   else:
     body.default_color = Color.BLUE
 
-  # if check_self_collision():
-  #   on_death()
+  if check_self_collision() && !is_invincible:
+    on_death()
   
   queue_redraw()
 
-func process_lasso(delta: float) -> void:
-  var target_position: Vector2 = segments[-1]
-  head.global_position = target_position
-  update_position_history()
-  var area: Area2D = Area2D.new()
-  add_child(area)
+func process_lasso(_delta: float) -> void:
+  var area: Warea2D = Warea2D.new()
+
+  area.body_entered.connect(
+    func(b: Node2D) -> void:
+      if area.player_exited: 
+        is_alive = false
+  )
+
+  area.body_exited.connect(
+    func(b: Node2D) -> void:
+      area.player_exited = true
+  )
+  
   var collision_polygon: CollisionPolygon2D = CollisionPolygon2D.new()
+  collision_polygon.polygon.append(head.global_position)
   collision_polygon.polygon = body.points.duplicate() 
   area.add_child(collision_polygon)
+  
+  is_invincible = true
+  var invicible_timer: SceneTreeTimer = get_tree().create_timer(invincible_time)
+  invicible_timer.timeout.connect(func() -> void: is_invincible = false)
+  
+  add_child(area)
   current_state = State.SNAKE
 
 func check_self_collision() -> bool:
   var skip_segments: int = 4
-  for i: int in range(skip_segments, segments.size()):
+  var skip_segments_at_end: int = 5
+  for i: int in range(skip_segments, segments.size() - skip_segments_at_end):
     var distance: float = head.global_position.distance_to(segments[i])
     if distance < collision_radius * 1.2:
       return true
@@ -106,3 +124,6 @@ func apply_cosmetics() -> void:
     if history_index < position_history.size():
       segments[i] = position_history[history_index]
     body.add_point(body.to_local(segments[i]))
+
+func _draw() -> void:
+  draw_circle(to_local(segments[-1]), tail_detect_range, Color(0.0, 0.0, 1.0, 0.5))

@@ -14,12 +14,20 @@ config/name="Lasso"
 run/main_scene="uid://brc7tkecr8s0i"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
+[autoload]
+
+Warea2d="*uid://cua8ply4r0dv2"
+
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1280
 window/size/resizable=false
 window/stretch/mode="canvas_items"
+
+[global_group]
+
+player=""
 
 [input]
 
