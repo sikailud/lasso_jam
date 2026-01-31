@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d2f25d4mlk4jn"]
+
+[ext_resource type="Shader" uid="uid://br3o68ndbs5ia" path="res://shaders/marching_ant.gdshader" id="1_1by7r"]
+
+[resource]
+shader = ExtResource("1_1by7r")
+shader_parameter/radius = 40.0
+shader_parameter/thickness = 10.0
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/dash_count = 10.0
+shader_parameter/dash_ratio = 0.5
+shader_parameter/speed = 0.8

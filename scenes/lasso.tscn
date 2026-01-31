@@ -1,6 +1,8 @@
-[gd_scene format=3 uid="uid://byit7nrw8r4sv"]
+[gd_scene format=3 uid="uid://dc26xorxah1en"]
 
 [ext_resource type="Script" uid="uid://82tn3xlmof4y" path="res://scripts/lasso.gd" id="1_rj0bj"]
+[ext_resource type="AudioStream" uid="uid://dafs30e1shltv" path="res://sounds/interact_connect_1.wav" id="2_0y65f"]
+[ext_resource type="AudioStream" uid="uid://dynp70wtyikc6" path="res://sounds/interact_fail.wav" id="3_0qehe"]
 
 [sub_resource type="GDScript" id="GDScript_1us5d"]
 script/source = "extends CharacterBody2D
@@ -10,6 +12,9 @@ func add_segment(count: int) -> void:
 
 func remove_segment(count: int) -> void:
   get_parent().remove_segment(count)
+  
+func kill() -> void:
+  get_parent().on_death()
 "
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rj0bj"]
@@ -20,10 +25,25 @@ script = ExtResource("1_rj0bj")
 
 [node name="Head" type="CharacterBody2D" parent="." unique_id=1577729072 groups=["player"]]
 z_index = 99
+z_as_relative = false
 script = SubResource("GDScript_1us5d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Head" unique_id=695494811]
+rotation = -0.003977639
 shape = SubResource("CircleShape2D_rj0bj")
+
+[node name="ConnectSound" type="AudioStreamPlayer2D" parent="Head" unique_id=1349568726]
+stream = ExtResource("2_0y65f")
+volume_db = -6.0
+
+[node name="YeSound" type="AudioStreamPlayer2D" parent="Head" unique_id=1630428875]
+stream = ExtResource("2_0y65f")
+volume_db = 3.449
+pitch_scale = 2.65
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="Head" unique_id=1076281148]
+stream = ExtResource("3_0qehe")
 
 [node name="Body" type="Line2D" parent="." unique_id=601508475]
 z_index = 99
+texture_filter = 1

@@ -6,4 +6,4 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
   if body.is_in_group("player"):
     if body.has_method("remove_segment"):
-      body.remove_segment(2)
+      body.remove_segment(4)

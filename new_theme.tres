@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://b7jtjjbixwl8l"]
+
+[ext_resource type="FontFile" uid="uid://blvbxb1qn55ge" path="res://fonts/XiuZhenXiangSuTi.ttf" id="1_amlv4"]
+
+[resource]
+default_font = ExtResource("1_amlv4")
+default_font_size = 42

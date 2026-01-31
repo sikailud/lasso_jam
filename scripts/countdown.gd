@@ -1,15 +1,18 @@
-extends BoxContainer
+extends TextureProgressBar
 
-var current_time := 0.0
-@export var spawn_interval := 100.0
-@onready var countdown = $Countdown
+signal on_cycle_end
+
+var current_time: float = 0.0
+@export var spawn_interval: float = 100.0
 
 func _ready() -> void:
-  countdown.max_value = spawn_interval
-  countdown.value = 0
+  Global.countdown = self
   
 func _process(delta: float) -> void:
   current_time += delta
-  countdown.value = current_time
+  value = current_time
+  if current_time >= spawn_interval - spawn_interval / 7:
+    Global.camera.shake(9.0, 0.1)
   if current_time >= spawn_interval:
+    on_cycle_end.emit()
     current_time = 0.0

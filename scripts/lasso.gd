@@ -3,13 +3,18 @@ extends Node2D
 @export var segment_count: int = 21
 @export var segment_spacing: int = 15
 @export var move_speed: float = 180.0
-@export var turn_speed: float = 3.2
-@export var collision_radius: float = 10.0
-@export var tail_detect_range: float = 50.0
+@export var turn_speed: float = 4.5
+@export var collision_radius: float = 16.0
+@export var tail_detect_range: float = 70.0
+@export var addduoshao: int = 5
 
 @onready var head: CharacterBody2D = $Head
 @onready var body: Line2D = $Body
 @onready var mask_shader: ShaderMaterial = preload("res://shaders/mask_shader.tres")
+@onready var vanish_particle: PackedScene = preload("res://scenes/vanish_Particle.tscn")
+@onready var connect_sound: AudioStreamPlayer2D = $Head/ConnectSound
+@onready var death_sound: AudioStreamPlayer2D = $Head/DeathSound
+@onready var ye_sound: AudioStreamPlayer2D = $Head/YeSound
 
 enum State { SNAKE, LASSO }
 var current_state: State = State.SNAKE
@@ -19,12 +24,20 @@ var segments: PackedVector2Array
 var is_alive: bool = true
 var is_invincible: bool = false
 var invincible_time: float = 1.0
+# var body_collider: Area2D
 
 func _ready() -> void:
+  Global.player = self
+  # body_collider = Area2D.new()
   generate_body()
 
 func _process(delta: float) -> void:
-  if !is_alive: return
+  if segments.size() <= 3:
+    on_death()
+
+  if !is_alive:
+    return
+  
   match current_state:
     State.SNAKE:
       process_snake(delta)
@@ -34,9 +47,7 @@ func _process(delta: float) -> void:
 
 func generate_body() -> void:
   body.width = collision_radius * 1.2
-  body.joint_mode = Line2D.LINE_JOINT_ROUND
-  body.begin_cap_mode = Line2D.LINE_CAP_ROUND
-  body.end_cap_mode = Line2D.LINE_CAP_ROUND
+  body.joint_mode = Line2D.LINE_JOINT_SHARP
   
   var spacing_distance: float = 2.0
   for i: int in range(segment_count * segment_spacing + 10):
@@ -57,6 +68,12 @@ func update_position_history() -> void:
   if position_history.size() > max_history:
     position_history.resize(max_history)
 
+func start_blinking():
+  var tween = create_tween()
+  tween.set_loops(3)  # Number of blinks
+  tween.tween_property(self, "modulate", Color(0.2, 0.2, 0.2, 1.0), 0.1)
+  tween.tween_property(self, "modulate", Color.WHITE, 0.1)
+
 func process_snake(delta: float) -> void:
   if Input.get_last_mouse_velocity().length() > 0.1:
     var mouse_position: Vector2 = get_global_mouse_position()
@@ -68,12 +85,14 @@ func process_snake(delta: float) -> void:
   
   var head_to_tail: Vector2 = segments[-1] - head.global_position
   if head_to_tail.length() <= tail_detect_range:
-    current_state = State.LASSO
-
+    Global.title.start_blinking() 
+    start_blinking() 
+    if Input.is_action_just_pressed("down"):
+      current_state = State.LASSO
+      play_connect_sound()
+  
   if check_self_collision() && !is_invincible:
     on_death()
-  
-  queue_redraw()
 
 func process_lasso(_delta: float) -> void:
   var area: Warea2D = Warea2D.new()
@@ -84,14 +103,14 @@ func process_lasso(_delta: float) -> void:
         on_death()
       elif b.is_in_group("enemy"):
         b.queue_free()
-        add_segment(5)
+        add_segment(addduoshao)
   )
 
   area.area_entered.connect(
     func(a: Area2D) -> void:
       if a.is_in_group("enemy"):
         a.queue_free()
-        add_segment(5)
+        add_segment(addduoshao)
   )
 
   area.body_exited.connect(
@@ -119,7 +138,7 @@ func process_lasso(_delta: float) -> void:
 
 func check_self_collision() -> bool:
   var skip_segments: int = 4
-  var skip_segments_at_end: int = 5
+  var skip_segments_at_end: int = 3
   for i: int in range(skip_segments, segments.size() - skip_segments_at_end):
     var distance: float = head.global_position.distance_to(segments[i])
     if distance < collision_radius * 1.2:
@@ -127,8 +146,34 @@ func check_self_collision() -> bool:
   return false
 
 func on_death() -> void:
+  var particle: GPUParticles2D
+  if is_alive == true:
+    particle = vanish_particle.instantiate()
+    add_child(particle)
+    particle.global_position = head.global_position
+    particle.emitting = true
+    head.hide()
+    body.hide()
+    particle.show()
+    play_death_sound()
   is_alive = false
-  get_tree().reload_current_scene()
+
+  get_tree().create_timer(3.0).timeout.connect(func() -> void:
+    get_tree().reload_current_scene()
+  )
+
+func play_death_sound() -> void:
+  Global.camera.shake(20, 0.35)
+  if !death_sound.playing:
+    death_sound.play()
+
+func play_connect_sound() -> void:
+  if !connect_sound.playing:
+    connect_sound.play()
+
+func play_ye_sound() -> void:
+  if !ye_sound.playing:
+    ye_sound.play()
 
 func add_segment(count: int) -> void:
   for i in range(count):
@@ -146,6 +191,7 @@ func add_segment(count: int) -> void:
   
   # Ensure position history is large enough for all segments
   _ensure_history_size()
+  play_ye_sound()
 
 func remove_segment(count: int) -> void:
   # Clamp count to avoid removing more segments than we have
@@ -154,9 +200,16 @@ func remove_segment(count: int) -> void:
   for i in range(segments_to_remove):
     segments.remove_at(segments.size() - 1)
     segment_count -= 1
-  
+
+  var particle: GPUParticles2D = vanish_particle.instantiate()
+  add_child(particle)
+  particle.global_position = segments[-1]
+  particle.emitting = true
+  particle.show()
+
   # Optionally trim position history to save memory
   _trim_history()
+  play_death_sound()
 
 func _ensure_history_size() -> void:
   """Ensures position history is large enough to accommodate all segments"""

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b6debcvijqio1"]
+
+[ext_resource type="PackedScene" uid="uid://bmya58hofnygu" path="res://scenes/cir.tscn" id="1_vn7o3"]
+
+[node name="Level1" type="Node2D" unique_id=523905228]
+
+[node name="Cir" parent="." unique_id=944779128 instance=ExtResource("1_vn7o3")]
+position = Vector2(1087, 459)
+
+[node name="Cir2" parent="." unique_id=218705214 instance=ExtResource("1_vn7o3")]
+position = Vector2(876, 590)
+
+[node name="Cir3" parent="." unique_id=958385495 instance=ExtResource("1_vn7o3")]
+position = Vector2(1094, 662)
+
+[node name="Cir4" parent="." unique_id=1639910716 instance=ExtResource("1_vn7o3")]
+position = Vector2(912, 876)
+
+[node name="Cir5" parent="." unique_id=1899168854 instance=ExtResource("1_vn7o3")]
+position = Vector2(811, 865)
+
+[node name="Cir6" parent="." unique_id=623904010 instance=ExtResource("1_vn7o3")]
+position = Vector2(717, 867)
+
+[node name="Cir7" parent="." unique_id=1757428045 instance=ExtResource("1_vn7o3")]
+position = Vector2(413, 311)

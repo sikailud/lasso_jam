@@ -2,11 +2,19 @@
 
 [ext_resource type="Script" uid="uid://bwpc5my6pcvun" path="res://scripts/cir.gd" id="1_6duic"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_svfu5"]
-radius = 25.079872
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6duic"]
+size = Vector2(38, 40)
 
 [node name="Cir" type="Area2D" unique_id=944779128 groups=["enemy"]]
 script = ExtResource("1_6duic")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2117636138]
-shape = SubResource("CircleShape2D_svfu5")
+shape = SubResource("RectangleShape2D_6duic")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1488009036]
+offset_left = -20.0
+offset_top = -20.000002
+offset_right = 15.564468
+offset_bottom = 14.690329
+scale = Vector2(1.124718, 1.1530591)
+color = Color(1, 0.24705882, 0.52156866, 1)
