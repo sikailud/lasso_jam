@@ -1,26 +1,25 @@
 extends Node2D
 
-@onready var levels: Array[PackedScene] = [
-  preload("res://levels/level_1.tscn"),
-  preload("res://levels/level_2.tscn"),
-  preload("res://levels/level_3.tscn"),
-  preload("res://levels/level_4.tscn"),
-  preload("res://levels/level_5.tscn")
-]
-
-var current_level: int = 0
-@onready var level_count_label: Label = $CanvasLayer/Title/Label
-@onready var level_change_sound: AudioStreamPlayer = $LevelChangeSound
+const FILE_BEGIN = "res://levels/level_"
 
 func _ready() -> void:
-  Global.countdown.on_cycle_end.connect(func() -> void:
-    if current_level >= levels.size():
-      return
-    add_child(levels[current_level].instantiate())
-    current_level += 1
-    level_count_label.text = "- " + str(current_level)
-    if !level_change_sound.playing:
-      level_change_sound.play()
+  Global.countdown.on_cycle_end.connect(func() -> void: 
+    if is_finished():
+      go_to_next_level()
+    else:
+      Global.player.on_death()
   )
-  add_child(levels[current_level].instantiate())
-  current_level += 1
+
+func go_to_next_level():
+  var current_scene_file = get_tree().current_scene.scene_file_path
+  var next_level_number = current_scene_file.to_int() + 1
+
+  var next_level_path = FILE_BEGIN + str(next_level_number) + ".tscn"
+  get_tree().change_scene_to_file(next_level_path)
+
+func is_finished() -> bool:
+  return Global.enemies_left <= 0
+
+func _process(delta: float) -> void:
+  if is_finished():
+    Global.countdown.time_scale = 30

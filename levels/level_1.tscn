@@ -1,43 +1,158 @@
-[gd_scene format=3 uid="uid://b6debcvijqio1"]
+[gd_scene format=3 uid="uid://dwvglwhyb1v6y"]
 
-[ext_resource type="PackedScene" uid="uid://bmya58hofnygu" path="res://scenes/cir.tscn" id="1_vn7o3"]
-[ext_resource type="PackedScene" uid="uid://3cld6nd6qlm7" path="res://scenes/gro.tscn" id="2_jirdo"]
+[ext_resource type="Script" uid="uid://cub65gv3csf5x" path="res://scripts/main.gd" id="1_dg77c"]
+[ext_resource type="Script" uid="uid://byecmeec4mncb" path="res://scripts/countdown.gd" id="2_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://bc142jiym84qp" path="res://scenes/cir_budong.tscn" id="3_bt44k"]
+[ext_resource type="Texture2D" uid="uid://de35fy2jc628a" path="res://textures/border_bg.png" id="3_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://br4a2a5pfldpe" path="res://textures/border_fg.png" id="4_ycdy4"]
+[ext_resource type="Script" uid="uid://qvs75dkoi2tk" path="res://scripts/title.gd" id="5_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://co16ww0ui0kdf" path="res://textures/title.png" id="6_yaehf"]
+[ext_resource type="Shader" uid="uid://bfxgsj7qtpdxy" path="res://shaders/crt.gdshader" id="7_074og"]
+[ext_resource type="Theme" uid="uid://b7jtjjbixwl8l" path="res://new_theme.tres" id="7_ycdy4"]
+[ext_resource type="PackedScene" uid="uid://dc26xorxah1en" path="res://scenes/lasso.tscn" id="8_cegan"]
+[ext_resource type="AudioStream" uid="uid://drfuor31krkxw" path="res://sounds/bg_level1.wav" id="8_ycdy4"]
+[ext_resource type="Script" uid="uid://cxjrfniriacj8" path="res://scripts/border.gd" id="9_82xsv"]
+[ext_resource type="Script" uid="uid://cxy8wuwnscpgl" path="res://scripts/camera.gd" id="11_ryguw"]
+[ext_resource type="AudioStream" uid="uid://bs77re35dvlsg" path="res://sounds/interact_shortcut.wav" id="13_ycdy4"]
 
-[node name="Level1" type="Node2D" unique_id=523905228]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eb6dy"]
+shader = ExtResource("7_074og")
+shader_parameter/brightness = 1.02
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 1.1650000553375
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.0350000016625
+shader_parameter/corner_soften = 0.08400000399
+shader_parameter/vignette = 0.2290000108775
+shader_parameter/scanline_strength = 0.6790000322525
+shader_parameter/scanline_density = 1.15
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 1.0
+shader_parameter/chroma_offset_px = 1.6
+shader_parameter/luma_smear_px = 2.2
+shader_parameter/jitter_px = 1.8
+shader_parameter/wobble_px = 1.5
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 0.25
+shader_parameter/glow_threshold = 0.65
 
-[node name="Cir" parent="." unique_id=944779128 instance=ExtResource("1_vn7o3")]
-position = Vector2(1087, 459)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
+size = Vector2(2122, 37)
 
-[node name="Cir2" parent="." unique_id=218705214 instance=ExtResource("1_vn7o3")]
-position = Vector2(876, 590)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+size = Vector2(37, 1353)
 
-[node name="Cir3" parent="." unique_id=958385495 instance=ExtResource("1_vn7o3")]
-position = Vector2(1094, 662)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_choun"]
+size = Vector2(1973, 75)
 
-[node name="Cir4" parent="." unique_id=1639910716 instance=ExtResource("1_vn7o3")]
-position = Vector2(912, 876)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ya4ey"]
+size = Vector2(75, 1339)
 
-[node name="Cir5" parent="." unique_id=1899168854 instance=ExtResource("1_vn7o3")]
-position = Vector2(811, 865)
+[node name="Main" type="Node2D" unique_id=1294302721]
+script = ExtResource("1_dg77c")
 
-[node name="Cir6" parent="." unique_id=623904010 instance=ExtResource("1_vn7o3")]
-position = Vector2(717, 867)
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1496245637]
+offset_left = -59.0
+offset_top = -45.0
+offset_right = 2039.0
+offset_bottom = 1388.0
+color = Color(0.8156863, 0.8156863, 0.8156863, 1)
 
-[node name="Cir7" parent="." unique_id=1757428045 instance=ExtResource("1_vn7o3")]
-position = Vector2(413, 311)
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1420072994]
 
-[node name="Gro" parent="." unique_id=1850279943 instance=ExtResource("2_jirdo")]
-position = Vector2(672, 491)
+[node name="Title" type="Control" parent="CanvasLayer" unique_id=693616501]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -759.0
+offset_top = 131.0
+offset_right = -759.0
+offset_bottom = 131.0
+grow_horizontal = 2
+scale = Vector2(1, 0.88)
+script = ExtResource("5_2cqfq")
 
-[node name="Cir8" parent="." unique_id=1850544118 instance=ExtResource("3_bt44k")]
-position = Vector2(409, 874)
+[node name="Title" type="Sprite2D" parent="CanvasLayer/Title" unique_id=1156824002]
+position = Vector2(1628, -50)
+scale = Vector2(0.25827387, 0.229808)
+texture = ExtResource("6_yaehf")
 
-[node name="Cir9" parent="." unique_id=707090389 instance=ExtResource("3_bt44k")]
-position = Vector2(708, 673)
+[node name="Label" type="Label" parent="CanvasLayer/Title" unique_id=1219992126]
+layout_mode = 0
+offset_left = 1716.9999
+offset_top = -64.77273
+offset_right = 1770.9999
+offset_bottom = -16.772728
+scale = Vector2(0.9688818, 0.96080637)
+theme = ExtResource("7_ycdy4")
+theme_override_font_sizes/font_size = 48
+text = "- 1"
 
-[node name="Cir10" parent="." unique_id=758915462 instance=ExtResource("3_bt44k")]
-position = Vector2(879, 229)
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=930181842]
+material = SubResource("ShaderMaterial_eb6dy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Cir11" parent="." unique_id=1457263901 instance=ExtResource("3_bt44k")]
-position = Vector2(1258, 896)
+[node name="Lasso" parent="." unique_id=729079496 instance=ExtResource("8_cegan")]
+position = Vector2(1554, 669)
+segment_count = 40
+segment_spacing = 10
+
+[node name="Border" type="Area2D" parent="." unique_id=763261735]
+script = ExtResource("9_82xsv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border" unique_id=818629513]
+position = Vector2(981, -20)
+shape = SubResource("RectangleShape2D_tipki")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Border" unique_id=1779214169]
+position = Vector2(-19, 656)
+shape = SubResource("RectangleShape2D_85g3d")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Border" unique_id=265831863]
+position = Vector2(970.99994, 1317.9999)
+rotation = -3.1413152
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_choun")
+one_way_collision_margin = 75.0
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Border" unique_id=2046052966]
+position = Vector2(1958, 629)
+shape = SubResource("RectangleShape2D_ya4ey")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1361660211]
+stream = ExtResource("8_ycdy4")
+volume_db = -15.779
+autoplay = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1142239590]
+offset = Vector2(960, 640)
+script = ExtResource("11_ryguw")
+
+[node name="LevelChangeSound" type="AudioStreamPlayer" parent="." unique_id=1614799747]
+stream = ExtResource("13_ycdy4")
+autoplay = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1435920775]
+offset_right = 1920.0
+offset_bottom = 1280.0
+step = 0.001
+fill_mode = 4
+texture_under = ExtResource("3_ycdy4")
+texture_progress = ExtResource("4_ycdy4")
+script = ExtResource("2_ycdy4")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1734616070]
+
+[node name="Cir" parent="." unique_id=944779128 instance=ExtResource("3_bt44k")]
+position = Vector2(901, 845)
+
+[connection signal="body_entered" from="Border" to="Border" method="_on_body_entered"]

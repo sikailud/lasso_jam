@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Lasso"
-run/main_scene="uid://cvf7oo5qf2eya"
+run/main_scene="uid://dwvglwhyb1v6y"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
 [autoload]

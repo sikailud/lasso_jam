@@ -118,14 +118,14 @@ func process_lasso(_delta: float) -> void:
       if b.is_in_group("player") && area.player_exited: 
         on_death()
       elif b.is_in_group("enemy"):
-        b.queue_free()
+        b.kill()
         add_segment(addduoshao)
   )
 
   area.area_entered.connect(
     func(a: Area2D) -> void:
       if a.is_in_group("enemy"):
-        a.queue_free()
+        a.kill()
         add_segment(addduoshao)
   )
 
