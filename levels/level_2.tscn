@@ -8,12 +8,13 @@
 [ext_resource type="Shader" uid="uid://bfxgsj7qtpdxy" path="res://shaders/crt.gdshader" id="5_k2aru"]
 [ext_resource type="PackedScene" uid="uid://dc26xorxah1en" path="res://scenes/lasso.tscn" id="6_ndgrd"]
 [ext_resource type="Script" uid="uid://cxjrfniriacj8" path="res://scripts/border.gd" id="7_h351q"]
-[ext_resource type="AudioStream" uid="uid://drfuor31krkxw" path="res://sounds/bg_level1.wav" id="8_dpc8t"]
+[ext_resource type="AudioStream" uid="uid://jfq2ngmpryrs" path="res://sounds/bg_level2.wav" id="8_0ourt"]
 [ext_resource type="Script" uid="uid://cxy8wuwnscpgl" path="res://scripts/camera.gd" id="9_ngvhw"]
 [ext_resource type="AudioStream" uid="uid://bs77re35dvlsg" path="res://sounds/interact_shortcut.wav" id="10_itbe0"]
 [ext_resource type="Texture2D" uid="uid://de35fy2jc628a" path="res://textures/border_bg.png" id="11_xrja0"]
 [ext_resource type="Texture2D" uid="uid://br4a2a5pfldpe" path="res://textures/border_fg.png" id="12_he6wg"]
 [ext_resource type="Script" uid="uid://byecmeec4mncb" path="res://scripts/countdown.gd" id="13_jqt73"]
+[ext_resource type="PackedScene" uid="uid://bc142jiym84qp" path="res://scenes/cir_budong.tscn" id="15_w200a"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eb6dy"]
 shader = ExtResource("5_k2aru")
@@ -129,7 +130,7 @@ position = Vector2(1958, 629)
 shape = SubResource("RectangleShape2D_ya4ey")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1361660211]
-stream = ExtResource("8_dpc8t")
+stream = ExtResource("8_0ourt")
 volume_db = -15.779
 autoplay = true
 
@@ -153,7 +154,40 @@ script = ExtResource("13_jqt73")
 [node name="Enemies" type="Node2D" parent="." unique_id=1734616070]
 
 [node name="Cir" parent="Enemies" unique_id=944779128 instance=ExtResource("1_mi4ay")]
-position = Vector2(629, 685)
+position = Vector2(1673, 766)
 speed = 20.0
+
+[node name="Cir" parent="." unique_id=357111649 instance=ExtResource("1_mi4ay")]
+position = Vector2(127, 1132)
+
+[node name="Cir2" parent="." unique_id=798542143 instance=ExtResource("1_mi4ay")]
+position = Vector2(206, 204)
+
+[node name="Cir3" parent="." unique_id=626682451 instance=ExtResource("1_mi4ay")]
+position = Vector2(1448, 579)
+
+[node name="Cir4" parent="." unique_id=439296810 instance=ExtResource("1_mi4ay")]
+position = Vector2(1671, 35)
+
+[node name="Cir5" parent="." unique_id=431234817 instance=ExtResource("1_mi4ay")]
+position = Vector2(928, 980)
+
+[node name="Cir6" parent="." unique_id=563568528 instance=ExtResource("15_w200a")]
+position = Vector2(201, 842)
+
+[node name="Cir7" parent="." unique_id=1614236538 instance=ExtResource("15_w200a")]
+position = Vector2(304, 926)
+
+[node name="Cir9" parent="." unique_id=1550920811 instance=ExtResource("15_w200a")]
+position = Vector2(1031, 386)
+
+[node name="Cir11" parent="." unique_id=309858049 instance=ExtResource("15_w200a")]
+position = Vector2(501, 332)
+
+[node name="Cir12" parent="." unique_id=607351108 instance=ExtResource("15_w200a")]
+position = Vector2(1203, 759)
+
+[node name="Cir13" parent="." unique_id=895989499 instance=ExtResource("1_mi4ay")]
+position = Vector2(1483, 675)
 
 [connection signal="body_entered" from="Border" to="Border" method="_on_body_entered"]

@@ -1,0 +1,550 @@
+[gd_scene format=3 uid="uid://648vtmqtucg5"]
+
+[ext_resource type="Script" uid="uid://cub65gv3csf5x" path="res://scripts/main.gd" id="1_gder6"]
+[ext_resource type="Script" uid="uid://qvs75dkoi2tk" path="res://scripts/title.gd" id="2_hv08k"]
+[ext_resource type="Texture2D" uid="uid://co16ww0ui0kdf" path="res://textures/title.png" id="3_p0827"]
+[ext_resource type="Theme" uid="uid://b7jtjjbixwl8l" path="res://new_theme.tres" id="4_brp6y"]
+[ext_resource type="Shader" uid="uid://bfxgsj7qtpdxy" path="res://shaders/crt.gdshader" id="5_mgx0j"]
+[ext_resource type="PackedScene" uid="uid://dc26xorxah1en" path="res://scenes/lasso.tscn" id="6_k3t65"]
+[ext_resource type="Script" uid="uid://cxjrfniriacj8" path="res://scripts/border.gd" id="7_bon8i"]
+[ext_resource type="AudioStream" uid="uid://dukuk2e3do4a6" path="res://sounds/CDFK.wav" id="8_hv08k"]
+[ext_resource type="Script" uid="uid://cxy8wuwnscpgl" path="res://scripts/camera.gd" id="9_mmy2b"]
+[ext_resource type="AudioStream" uid="uid://bs77re35dvlsg" path="res://sounds/interact_shortcut.wav" id="10_cekp2"]
+[ext_resource type="Texture2D" uid="uid://de35fy2jc628a" path="res://textures/border_bg.png" id="11_mlk23"]
+[ext_resource type="Texture2D" uid="uid://br4a2a5pfldpe" path="res://textures/border_fg.png" id="12_b36k0"]
+[ext_resource type="Script" uid="uid://byecmeec4mncb" path="res://scripts/countdown.gd" id="13_aacai"]
+[ext_resource type="PackedScene" uid="uid://bmya58hofnygu" path="res://scenes/cir.tscn" id="14_pggb5"]
+[ext_resource type="PackedScene" uid="uid://bc142jiym84qp" path="res://scenes/cir_budong.tscn" id="15_p0827"]
+[ext_resource type="PackedScene" uid="uid://se2i0ewm3wao" path="res://scenes/cir_zuozhe.tscn" id="16_p0827"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eb6dy"]
+shader = ExtResource("5_mgx0j")
+shader_parameter/brightness = 1.02
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 1.1650000553375
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.0350000016625
+shader_parameter/corner_soften = 0.08400000399
+shader_parameter/vignette = 0.2290000108775
+shader_parameter/scanline_strength = 0.6790000322525
+shader_parameter/scanline_density = 1.15
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 1.0
+shader_parameter/chroma_offset_px = 1.6
+shader_parameter/luma_smear_px = 2.2
+shader_parameter/jitter_px = 1.8
+shader_parameter/wobble_px = 1.5
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 0.25
+shader_parameter/glow_threshold = 0.65
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
+size = Vector2(2122, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+size = Vector2(37, 1353)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_choun"]
+size = Vector2(1973, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ya4ey"]
+size = Vector2(75, 1339)
+
+[node name="Main" type="Node2D" unique_id=1294302721]
+script = ExtResource("1_gder6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1496245637]
+offset_left = -59.0
+offset_top = -45.0
+offset_right = 2039.0
+offset_bottom = 1388.0
+color = Color(0.8156863, 0.8156863, 0.8156863, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1420072994]
+
+[node name="Title" type="Control" parent="CanvasLayer" unique_id=693616501]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -759.0
+offset_top = 131.0
+offset_right = -759.0
+offset_bottom = 131.0
+grow_horizontal = 2
+scale = Vector2(1, 0.88)
+script = ExtResource("2_hv08k")
+metadata/_edit_use_anchors_ = true
+
+[node name="Title" type="Sprite2D" parent="CanvasLayer/Title" unique_id=1156824002]
+position = Vector2(1628, -50)
+scale = Vector2(0.25827387, 0.229808)
+texture = ExtResource("3_p0827")
+
+[node name="Label" type="Label" parent="CanvasLayer/Title" unique_id=1219992126]
+layout_mode = 0
+offset_left = 1716.9999
+offset_top = -64.77273
+offset_right = 1770.9999
+offset_bottom = -16.772728
+scale = Vector2(0.9688818, 0.96080637)
+theme = ExtResource("4_brp6y")
+theme_override_font_sizes/font_size = 48
+text = "- 5"
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=930181842]
+material = SubResource("ShaderMaterial_eb6dy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Lasso" parent="." unique_id=729079496 instance=ExtResource("6_k3t65")]
+position = Vector2(1554, 669)
+segment_count = 200
+segment_spacing = 10
+
+[node name="Border" type="Area2D" parent="." unique_id=763261735]
+script = ExtResource("7_bon8i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border" unique_id=818629513]
+position = Vector2(981, -20)
+shape = SubResource("RectangleShape2D_tipki")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Border" unique_id=1779214169]
+position = Vector2(-19, 656)
+shape = SubResource("RectangleShape2D_85g3d")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Border" unique_id=265831863]
+position = Vector2(970.99994, 1317.9999)
+rotation = -3.1413152
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_choun")
+one_way_collision_margin = 75.0
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Border" unique_id=2046052966]
+position = Vector2(1958, 629)
+shape = SubResource("RectangleShape2D_ya4ey")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1361660211]
+stream = ExtResource("8_hv08k")
+volume_db = -15.779
+autoplay = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1142239590]
+offset = Vector2(960, 640)
+script = ExtResource("9_mmy2b")
+
+[node name="LevelChangeSound" type="AudioStreamPlayer" parent="." unique_id=1614799747]
+stream = ExtResource("10_cekp2")
+autoplay = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1435920775]
+offset_right = 1920.0
+offset_bottom = 1280.0
+step = 0.001
+fill_mode = 4
+texture_under = ExtResource("11_mlk23")
+texture_progress = ExtResource("12_b36k0")
+script = ExtResource("13_aacai")
+metadata/_edit_use_anchors_ = true
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1734616070]
+
+[node name="Cir18" parent="Enemies" unique_id=1367136 instance=ExtResource("15_p0827")]
+position = Vector2(893, 1375)
+
+[node name="Cir" parent="Enemies" unique_id=852155759 instance=ExtResource("14_pggb5")]
+position = Vector2(671, 232)
+speed = 20.0
+
+[node name="Cir3" parent="Enemies" unique_id=1393023067 instance=ExtResource("14_pggb5")]
+position = Vector2(830, 83)
+
+[node name="Cir4" parent="Enemies" unique_id=1671198241 instance=ExtResource("15_p0827")]
+position = Vector2(305, 722)
+
+[node name="Cir5" parent="Enemies" unique_id=384472982 instance=ExtResource("15_p0827")]
+position = Vector2(301, 793)
+
+[node name="Cir6" parent="Enemies" unique_id=139913350 instance=ExtResource("15_p0827")]
+position = Vector2(304, 864)
+
+[node name="Cir7" parent="Enemies" unique_id=801397312 instance=ExtResource("15_p0827")]
+position = Vector2(303, 936)
+
+[node name="Cir8" parent="Enemies" unique_id=1041485826 instance=ExtResource("15_p0827")]
+position = Vector2(457, 937)
+
+[node name="Cir9" parent="Enemies" unique_id=1966238663 instance=ExtResource("15_p0827")]
+position = Vector2(372, 938)
+
+[node name="Cir10" parent="Enemies" unique_id=27227418 instance=ExtResource("14_pggb5")]
+position = Vector2(1015, 223)
+
+[node name="Cir11" parent="Enemies" unique_id=1826470384 instance=ExtResource("14_pggb5")]
+position = Vector2(1196, 86)
+
+[node name="Cir12" parent="Enemies" unique_id=798632152 instance=ExtResource("14_pggb5")]
+position = Vector2(1387, 232)
+
+[node name="Cir13" parent="Enemies" unique_id=2046335176 instance=ExtResource("14_pggb5")]
+position = Vector2(1596, 92)
+
+[node name="Cir14" parent="Enemies" unique_id=1255067821 instance=ExtResource("14_pggb5")]
+position = Vector2(1668, 268)
+
+[node name="Cir15" parent="Enemies" unique_id=1752382807 instance=ExtResource("14_pggb5")]
+position = Vector2(1856, 392)
+
+[node name="Cir16" parent="Enemies" unique_id=924778039 instance=ExtResource("14_pggb5")]
+position = Vector2(1804, 170)
+
+[node name="Cir17" parent="Enemies" unique_id=424109695 instance=ExtResource("14_pggb5")]
+position = Vector2(1848, 788)
+
+[node name="Cir2" parent="Enemies" unique_id=1180916362 instance=ExtResource("14_pggb5")]
+position = Vector2(520, 95)
+
+[node name="Cir2" parent="Enemies/Cir2" unique_id=1097951427 instance=ExtResource("14_pggb5")]
+position = Vector2(-139, 131)
+
+[node name="Cir2" parent="Enemies/Cir2/Cir2" unique_id=1041830469 instance=ExtResource("14_pggb5")]
+position = Vector2(-193, -138)
+
+[node name="Cir19" parent="Enemies" unique_id=944779128 instance=ExtResource("15_p0827")]
+position = Vector2(555, 738)
+
+[node name="Cir20" parent="Enemies" unique_id=1068031070 instance=ExtResource("15_p0827")]
+position = Vector2(619, 740)
+
+[node name="Cir21" parent="Enemies" unique_id=364947526 instance=ExtResource("15_p0827")]
+position = Vector2(678, 737)
+
+[node name="Cir3" parent="." unique_id=400581086 instance=ExtResource("15_p0827")]
+position = Vector2(552, 883)
+
+[node name="Cir4" parent="." unique_id=1439031491 instance=ExtResource("15_p0827")]
+position = Vector2(668, 929)
+
+[node name="Cir5" parent="." unique_id=852528419 instance=ExtResource("15_p0827")]
+position = Vector2(665, 829)
+
+[node name="Cir6" parent="." unique_id=1535136779 instance=ExtResource("15_p0827")]
+position = Vector2(602, 832)
+
+[node name="Cir7" parent="." unique_id=986466253 instance=ExtResource("15_p0827")]
+position = Vector2(600, 932)
+
+[node name="Cir11" parent="." unique_id=1001091831 instance=ExtResource("15_p0827")]
+position = Vector2(722, 788)
+
+[node name="Cir13" parent="." unique_id=267789531 instance=ExtResource("15_p0827")]
+position = Vector2(772, 938)
+
+[node name="Cir14" parent="." unique_id=411755642 instance=ExtResource("15_p0827")]
+position = Vector2(723, 879)
+
+[node name="Cir19" parent="." unique_id=1680703259 instance=ExtResource("15_p0827")]
+position = Vector2(1006, 728)
+
+[node name="Cir20" parent="." unique_id=529497133 instance=ExtResource("15_p0827")]
+position = Vector2(945, 727)
+
+[node name="Cir21" parent="." unique_id=257453371 instance=ExtResource("15_p0827")]
+position = Vector2(892, 771)
+
+[node name="Cir22" parent="." unique_id=81927295 instance=ExtResource("15_p0827")]
+position = Vector2(927, 821)
+
+[node name="Cir23" parent="." unique_id=1726844283 instance=ExtResource("15_p0827")]
+position = Vector2(992, 832)
+
+[node name="Cir24" parent="." unique_id=960331187 instance=ExtResource("15_p0827")]
+position = Vector2(1038, 888)
+
+[node name="Cir25" parent="." unique_id=1972233376 instance=ExtResource("15_p0827")]
+position = Vector2(923, 934)
+
+[node name="Cir26" parent="." unique_id=722421899 instance=ExtResource("15_p0827")]
+position = Vector2(987, 932)
+
+[node name="Cir27" parent="." unique_id=168452228 instance=ExtResource("15_p0827")]
+position = Vector2(1256, 730)
+
+[node name="Cir28" parent="." unique_id=305064316 instance=ExtResource("15_p0827")]
+position = Vector2(1195, 729)
+
+[node name="Cir29" parent="." unique_id=1795211301 instance=ExtResource("15_p0827")]
+position = Vector2(1142, 773)
+
+[node name="Cir30" parent="." unique_id=589765289 instance=ExtResource("15_p0827")]
+position = Vector2(1177, 823)
+
+[node name="Cir31" parent="." unique_id=2113978692 instance=ExtResource("15_p0827")]
+position = Vector2(1242, 834)
+
+[node name="Cir32" parent="." unique_id=711460680 instance=ExtResource("15_p0827")]
+position = Vector2(1288, 890)
+
+[node name="Cir33" parent="." unique_id=1904337831 instance=ExtResource("15_p0827")]
+position = Vector2(1173, 936)
+
+[node name="Cir34" parent="." unique_id=1115097992 instance=ExtResource("15_p0827")]
+position = Vector2(1237, 934)
+
+[node name="Cir" parent="." unique_id=1894843893 instance=ExtResource("15_p0827")]
+position = Vector2(1459, 721)
+
+[node name="Cir2" parent="." unique_id=1705600468 instance=ExtResource("15_p0827")]
+position = Vector2(1393, 771)
+
+[node name="Cir8" parent="." unique_id=1397943117 instance=ExtResource("15_p0827")]
+position = Vector2(1394, 832)
+
+[node name="Cir9" parent="." unique_id=244586309 instance=ExtResource("15_p0827")]
+position = Vector2(1394, 893)
+
+[node name="Cir10" parent="." unique_id=1590241304 instance=ExtResource("15_p0827")]
+position = Vector2(1456, 942)
+
+[node name="Cir12" parent="." unique_id=1857111747 instance=ExtResource("15_p0827")]
+position = Vector2(1536, 899)
+
+[node name="Cir15" parent="." unique_id=1409812450 instance=ExtResource("15_p0827")]
+position = Vector2(1529, 832)
+
+[node name="Cir16" parent="." unique_id=1548213338 instance=ExtResource("15_p0827")]
+position = Vector2(1520, 764)
+
+[node name="Cir17" parent="." unique_id=455561434 instance=ExtResource("14_pggb5")]
+position = Vector2(140, 991)
+
+[node name="Cir18" parent="." unique_id=410851155 instance=ExtResource("14_pggb5")]
+position = Vector2(466, 1077)
+
+[node name="Cir35" parent="." unique_id=1766988810 instance=ExtResource("14_pggb5")]
+position = Vector2(751, 1111)
+
+[node name="Cir36" parent="." unique_id=527419387 instance=ExtResource("14_pggb5")]
+position = Vector2(1071, 1069)
+
+[node name="Cir37" parent="." unique_id=1835580491 instance=ExtResource("14_pggb5")]
+position = Vector2(1547, 1132)
+
+[node name="Cir38" parent="." unique_id=959602256 instance=ExtResource("16_p0827")]
+position = Vector2(353, 411)
+
+[node name="Cir39" parent="." unique_id=2073075945 instance=ExtResource("16_p0827")]
+position = Vector2(353, 443)
+
+[node name="Cir40" parent="." unique_id=260645665 instance=ExtResource("16_p0827")]
+position = Vector2(353, 476)
+
+[node name="Cir41" parent="." unique_id=197682682 instance=ExtResource("16_p0827")]
+position = Vector2(353, 508)
+
+[node name="Cir42" parent="." unique_id=229658950 instance=ExtResource("16_p0827")]
+position = Vector2(353, 539)
+
+[node name="Cir43" parent="." unique_id=2119939882 instance=ExtResource("16_p0827")]
+position = Vector2(384, 412)
+
+[node name="Cir44" parent="." unique_id=1633179762 instance=ExtResource("16_p0827")]
+position = Vector2(415, 411)
+
+[node name="Cir45" parent="." unique_id=296734667 instance=ExtResource("16_p0827")]
+position = Vector2(381, 465)
+
+[node name="Cir46" parent="." unique_id=1305499054 instance=ExtResource("16_p0827")]
+position = Vector2(381, 465)
+
+[node name="Cir47" parent="." unique_id=1521359432 instance=ExtResource("16_p0827")]
+position = Vector2(409, 465)
+
+[node name="Cir48" parent="." unique_id=1277498908 instance=ExtResource("16_p0827")]
+position = Vector2(457, 537)
+
+[node name="Cir49" parent="." unique_id=814727038 instance=ExtResource("16_p0827")]
+position = Vector2(457, 507)
+
+[node name="Cir50" parent="." unique_id=1227372650 instance=ExtResource("16_p0827")]
+position = Vector2(456, 474)
+
+[node name="Cir51" parent="." unique_id=84851605 instance=ExtResource("16_p0827")]
+position = Vector2(456, 474)
+
+[node name="Cir52" parent="." unique_id=624359122 instance=ExtResource("16_p0827")]
+position = Vector2(458, 444)
+
+[node name="Cir53" parent="." unique_id=968726267 instance=ExtResource("16_p0827")]
+position = Vector2(545, 537)
+
+[node name="Cir54" parent="." unique_id=1333960610 instance=ExtResource("16_p0827")]
+position = Vector2(459, 414)
+
+[node name="Cir55" parent="." unique_id=290008305 instance=ExtResource("16_p0827")]
+position = Vector2(545, 506)
+
+[node name="Cir56" parent="." unique_id=1557856518 instance=ExtResource("16_p0827")]
+position = Vector2(545, 474)
+
+[node name="Cir57" parent="." unique_id=351745589 instance=ExtResource("16_p0827")]
+position = Vector2(545, 443)
+
+[node name="Cir58" parent="." unique_id=503525871 instance=ExtResource("16_p0827")]
+position = Vector2(545, 414)
+
+[node name="Cir59" parent="." unique_id=2088030194 instance=ExtResource("16_p0827")]
+position = Vector2(489, 431)
+
+[node name="Cir60" parent="." unique_id=2093470728 instance=ExtResource("16_p0827")]
+position = Vector2(499, 462)
+
+[node name="Cir62" parent="." unique_id=530299700 instance=ExtResource("16_p0827")]
+position = Vector2(733, 413)
+
+[node name="Cir63" parent="." unique_id=1934375315 instance=ExtResource("16_p0827")]
+position = Vector2(765, 414)
+
+[node name="Cir64" parent="." unique_id=1602493483 instance=ExtResource("16_p0827")]
+position = Vector2(733, 443)
+
+[node name="Cir66" parent="." unique_id=487418010 instance=ExtResource("16_p0827")]
+position = Vector2(733, 470)
+
+[node name="Cir67" parent="." unique_id=1291040340 instance=ExtResource("16_p0827")]
+position = Vector2(767, 471)
+
+[node name="Cir68" parent="." unique_id=1460481178 instance=ExtResource("16_p0827")]
+position = Vector2(798, 470)
+
+[node name="Cir69" parent="." unique_id=1362786025 instance=ExtResource("16_p0827")]
+position = Vector2(799, 499)
+
+[node name="Cir70" parent="." unique_id=219648618 instance=ExtResource("16_p0827")]
+position = Vector2(799, 530)
+
+[node name="Cir71" parent="." unique_id=871700298 instance=ExtResource("16_p0827")]
+position = Vector2(768, 530)
+
+[node name="Cir72" parent="." unique_id=1199312540 instance=ExtResource("16_p0827")]
+position = Vector2(737, 531)
+
+[node name="Cir73" parent="." unique_id=804624142 instance=ExtResource("16_p0827")]
+position = Vector2(856, 532)
+
+[node name="Cir74" parent="." unique_id=839866850 instance=ExtResource("16_p0827")]
+position = Vector2(856, 497)
+
+[node name="Cir75" parent="." unique_id=1781171459 instance=ExtResource("16_p0827")]
+position = Vector2(857, 468)
+
+[node name="Cir76" parent="." unique_id=2095821364 instance=ExtResource("16_p0827")]
+position = Vector2(856, 415)
+
+[node name="Cir77" parent="." unique_id=1527239326 instance=ExtResource("16_p0827")]
+position = Vector2(927, 413)
+
+[node name="Cir78" parent="." unique_id=644301674 instance=ExtResource("16_p0827")]
+position = Vector2(928, 446)
+
+[node name="Cir79" parent="." unique_id=2013699207 instance=ExtResource("16_p0827")]
+position = Vector2(928, 477)
+
+[node name="Cir80" parent="." unique_id=794004173 instance=ExtResource("16_p0827")]
+position = Vector2(927, 509)
+
+[node name="Cir81" parent="." unique_id=276368013 instance=ExtResource("16_p0827")]
+position = Vector2(925, 538)
+
+[node name="Cir82" parent="." unique_id=268691509 instance=ExtResource("16_p0827")]
+position = Vector2(952, 463)
+
+[node name="Cir83" parent="." unique_id=1578354288 instance=ExtResource("16_p0827")]
+position = Vector2(979, 464)
+
+[node name="Cir84" parent="." unique_id=579318983 instance=ExtResource("16_p0827")]
+position = Vector2(958, 504)
+
+[node name="Cir87" parent="." unique_id=1326578603 instance=ExtResource("16_p0827")]
+position = Vector2(1041, 449)
+
+[node name="Cir88" parent="." unique_id=1666252691 instance=ExtResource("16_p0827")]
+position = Vector2(1073, 449)
+
+[node name="Cir89" parent="." unique_id=1089634909 instance=ExtResource("16_p0827")]
+position = Vector2(1063, 477)
+
+[node name="Cir96" parent="." unique_id=1110828239 instance=ExtResource("16_p0827")]
+position = Vector2(1085, 477)
+
+[node name="Cir90" parent="." unique_id=598294534 instance=ExtResource("16_p0827")]
+position = Vector2(1045, 496)
+
+[node name="Cir91" parent="." unique_id=771479802 instance=ExtResource("16_p0827")]
+position = Vector2(1058, 520)
+
+[node name="Cir97" parent="." unique_id=1853608214 instance=ExtResource("16_p0827")]
+position = Vector2(1088, 521)
+
+[node name="Cir92" parent="." unique_id=1177781152 instance=ExtResource("16_p0827")]
+position = Vector2(1109, 478)
+
+[node name="Cir93" parent="." unique_id=953715823 instance=ExtResource("16_p0827")]
+position = Vector2(1108, 450)
+
+[node name="Cir94" parent="." unique_id=1315019291 instance=ExtResource("16_p0827")]
+position = Vector2(1108, 503)
+
+[node name="Cir95" parent="." unique_id=348631964 instance=ExtResource("16_p0827")]
+position = Vector2(1121, 532)
+
+[node name="Cir85" parent="." unique_id=1385063401 instance=ExtResource("16_p0827")]
+position = Vector2(983, 486)
+
+[node name="Cir86" parent="." unique_id=1313121028 instance=ExtResource("16_p0827")]
+position = Vector2(977, 524)
+
+[node name="Cir98" parent="." unique_id=2051706650 instance=ExtResource("16_p0827")]
+position = Vector2(997, 544)
+
+[node name="Cir99" parent="." unique_id=788336472 instance=ExtResource("16_p0827")]
+position = Vector2(1188, 497)
+
+[node name="Cir100" parent="." unique_id=1883851949 instance=ExtResource("16_p0827")]
+position = Vector2(1188, 521)
+
+[node name="Cir101" parent="." unique_id=2023645060 instance=ExtResource("16_p0827")]
+position = Vector2(1188, 542)
+
+[node name="Cir102" parent="." unique_id=1864276617 instance=ExtResource("16_p0827")]
+position = Vector2(1189, 457)
+
+[node name="Cir65" parent="." unique_id=1184395197 instance=ExtResource("16_p0827")]
+position = Vector2(796, 412)
+
+[node name="Cir61" parent="." unique_id=1863381725 instance=ExtResource("16_p0827")]
+position = Vector2(512, 493)
+
+[node name="Cir103" parent="." unique_id=430445892 instance=ExtResource("14_pggb5")]
+position = Vector2(139, 754)
+
+[node name="Cir104" parent="." unique_id=802202044 instance=ExtResource("14_pggb5")]
+position = Vector2(1499, 579)
+
+[node name="Cir105" parent="." unique_id=343402017 instance=ExtResource("14_pggb5")]
+position = Vector2(1731, 983)
+
+[node name="Cir106" parent="." unique_id=1022092935 instance=ExtResource("14_pggb5")]
+position = Vector2(1301, 1066)
+
+[connection signal="body_entered" from="Border" to="Border" method="_on_body_entered"]

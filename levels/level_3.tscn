@@ -8,7 +8,7 @@
 [ext_resource type="Shader" uid="uid://bfxgsj7qtpdxy" path="res://shaders/crt.gdshader" id="5_yafm2"]
 [ext_resource type="PackedScene" uid="uid://dc26xorxah1en" path="res://scenes/lasso.tscn" id="6_46211"]
 [ext_resource type="Script" uid="uid://cxjrfniriacj8" path="res://scripts/border.gd" id="7_t5hu4"]
-[ext_resource type="AudioStream" uid="uid://drfuor31krkxw" path="res://sounds/bg_level1.wav" id="8_eg35p"]
+[ext_resource type="AudioStream" uid="uid://cinjeagacmamq" path="res://sounds/bg_level3.wav" id="8_s3q8p"]
 [ext_resource type="Script" uid="uid://cxy8wuwnscpgl" path="res://scripts/camera.gd" id="9_67vg4"]
 [ext_resource type="AudioStream" uid="uid://bs77re35dvlsg" path="res://sounds/interact_shortcut.wav" id="10_mqvtj"]
 [ext_resource type="Texture2D" uid="uid://de35fy2jc628a" path="res://textures/border_bg.png" id="11_8swdu"]
@@ -104,7 +104,7 @@ mouse_filter = 2
 
 [node name="Lasso" parent="." unique_id=729079496 instance=ExtResource("6_46211")]
 position = Vector2(1554, 669)
-segment_count = 28
+segment_count = 18
 segment_spacing = 10
 
 [node name="Border" type="Area2D" parent="." unique_id=763261735]
@@ -130,7 +130,7 @@ position = Vector2(1958, 629)
 shape = SubResource("RectangleShape2D_ya4ey")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1361660211]
-stream = ExtResource("8_eg35p")
+stream = ExtResource("8_s3q8p")
 volume_db = -15.779
 autoplay = true
 
@@ -162,5 +162,47 @@ position = Vector2(603, 1040)
 
 [node name="Cir3" parent="Enemies" unique_id=748909313 instance=ExtResource("15_s3q8p")]
 position = Vector2(1148, 834)
+
+[node name="Cir" parent="." unique_id=1778274168 instance=ExtResource("15_s3q8p")]
+position = Vector2(355, 833)
+
+[node name="Cir2" parent="." unique_id=639989702 instance=ExtResource("15_s3q8p")]
+position = Vector2(1032, 429)
+
+[node name="Cir3" parent="." unique_id=584645407 instance=ExtResource("1_vkd0v")]
+position = Vector2(355, 1062)
+
+[node name="Cir4" parent="." unique_id=1401010410 instance=ExtResource("1_vkd0v")]
+position = Vector2(369, 322)
+
+[node name="Cir5" parent="." unique_id=1284204546 instance=ExtResource("1_vkd0v")]
+position = Vector2(905, 658)
+
+[node name="Cir6" parent="." unique_id=229126043 instance=ExtResource("1_vkd0v")]
+position = Vector2(1388, 653)
+
+[node name="Cir7" parent="." unique_id=334289690 instance=ExtResource("1_vkd0v")]
+position = Vector2(978, 989)
+
+[node name="Cir8" parent="." unique_id=1338913141 instance=ExtResource("1_vkd0v")]
+position = Vector2(1378, 1175)
+
+[node name="Cir9" parent="." unique_id=1504595126 instance=ExtResource("1_vkd0v")]
+position = Vector2(725, 142)
+
+[node name="Cir10" parent="." unique_id=267269000 instance=ExtResource("1_vkd0v")]
+position = Vector2(1597, 132)
+
+[node name="Cir11" parent="." unique_id=643942879 instance=ExtResource("1_vkd0v")]
+position = Vector2(1700, 809)
+
+[node name="Cir12" parent="." unique_id=2039454234 instance=ExtResource("1_vkd0v")]
+position = Vector2(1665, 902)
+
+[node name="Cir13" parent="." unique_id=705471885 instance=ExtResource("1_vkd0v")]
+position = Vector2(1553, 1043)
+
+[node name="Cir14" parent="." unique_id=924633556 instance=ExtResource("1_vkd0v")]
+position = Vector2(574, 468)
 
 [connection signal="body_entered" from="Border" to="Border" method="_on_body_entered"]

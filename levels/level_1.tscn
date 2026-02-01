@@ -103,7 +103,7 @@ mouse_filter = 2
 
 [node name="Lasso" parent="." unique_id=729079496 instance=ExtResource("8_cegan")]
 position = Vector2(1554, 669)
-segment_count = 40
+segment_count = 14
 segment_spacing = 10
 
 [node name="Border" type="Area2D" parent="." unique_id=763261735]
@@ -149,10 +149,32 @@ fill_mode = 4
 texture_under = ExtResource("3_ycdy4")
 texture_progress = ExtResource("4_ycdy4")
 script = ExtResource("2_ycdy4")
+spawn_interval = 80.0
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1734616070]
 
-[node name="Cir" parent="." unique_id=944779128 instance=ExtResource("3_bt44k")]
-position = Vector2(901, 845)
+[node name="Cir2" parent="Enemies" unique_id=944779128 instance=ExtResource("3_bt44k")]
+position = Vector2(236, 902)
+
+[node name="Cir" parent="Enemies" unique_id=345563404 instance=ExtResource("3_bt44k")]
+position = Vector2(1070, 817)
+
+[node name="Cir3" parent="Enemies" unique_id=1010489695 instance=ExtResource("3_bt44k")]
+position = Vector2(359, 1016)
+
+[node name="Cir4" parent="Enemies" unique_id=1641857613 instance=ExtResource("3_bt44k")]
+position = Vector2(251, 292)
+
+[node name="Cir6" parent="Enemies" unique_id=1362744831 instance=ExtResource("3_bt44k")]
+position = Vector2(1041, 555)
+
+[node name="Cir7" parent="Enemies" unique_id=1123573741 instance=ExtResource("3_bt44k")]
+position = Vector2(1710, 118)
+
+[node name="Cir8" parent="Enemies" unique_id=1396358944 instance=ExtResource("3_bt44k")]
+position = Vector2(810, 492)
+
+[node name="Cir9" parent="Enemies" unique_id=102667498 instance=ExtResource("3_bt44k")]
+position = Vector2(1565, 1034)
 
 [connection signal="body_entered" from="Border" to="Border" method="_on_body_entered"]
