@@ -1,7 +1,6 @@
 extends Area2D
 
-var direction: Vector2 = Vector2.ZERO
-var should_change: bool = false
+var direction: Vector2 = Vector2.DOWN
 @export var speed: float = 30.0
 
 var budong: PackedScene = preload("res://scenes/cir_budong.tscn")
@@ -10,10 +9,6 @@ func _ready() -> void:
   Global.enemies_left += 1
   body_entered.connect(_on_body_entered)
   direction = get_new_direction()
-  get_tree().create_timer(randf() * 5.0).timeout.connect(func () -> void:
-    direction = get_new_direction()
-    should_change = true
-  )
 
 func kill() -> void:
   Global.enemies_left -= 1
@@ -34,11 +29,12 @@ func get_new_direction() -> Vector2:
     (randf() - 0.5) * 2
   ).normalized()
 
-func _process(delta: float) -> void:
-  if should_change:
-    should_change = false
-    get_tree().create_timer(randf() * 5.0).timeout.connect(func () -> void:
-      direction = get_new_direction()
-      should_change = true
-    )
+func _physics_process(delta: float) -> void:
   global_position += direction * speed * delta 
+
+func _on_area_entered(area: Area2D) -> void:
+  if area.is_in_group("border"):
+    direction = -direction
+
+func _on_area_exited(area: Area2D) -> void:
+  pass

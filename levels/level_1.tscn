@@ -21,7 +21,7 @@ shader_parameter/brightness = 1.02
 shader_parameter/contrast = 1.08
 shader_parameter/saturation = 1.1650000553375
 shader_parameter/gamma = 1.05
-shader_parameter/curvature = 0.0350000016625
+shader_parameter/curvature = 0.02800000133
 shader_parameter/corner_soften = 0.08400000399
 shader_parameter/vignette = 0.2290000108775
 shader_parameter/scanline_strength = 0.6790000322525
@@ -31,7 +31,7 @@ shader_parameter/mask_strength = 0.22
 shader_parameter/mask_scale = 1.0
 shader_parameter/chroma_offset_px = 1.6
 shader_parameter/luma_smear_px = 2.2
-shader_parameter/jitter_px = 1.8
+shader_parameter/jitter_px = 2.000000095
 shader_parameter/wobble_px = 1.5
 shader_parameter/tape_noise = 0.22
 shader_parameter/tape_lines = 0.35
@@ -40,16 +40,16 @@ shader_parameter/roll_strength = 0.15
 shader_parameter/glow_strength = 0.25
 shader_parameter/glow_threshold = 0.65
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjtdm"]
 size = Vector2(2122, 37)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgw3c"]
 size = Vector2(37, 1353)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_choun"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lrvbd"]
 size = Vector2(1973, 75)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ya4ey"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oqlok"]
 size = Vector2(75, 1339)
 
 [node name="Main" type="Node2D" unique_id=1294302721]
@@ -68,9 +68,9 @@ color = Color(0.8156863, 0.8156863, 0.8156863, 1)
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = -759.0
+offset_left = -664.0
 offset_top = 131.0
-offset_right = -759.0
+offset_right = -664.0
 offset_bottom = 131.0
 grow_horizontal = 2
 scale = Vector2(1, 0.88)
@@ -106,28 +106,6 @@ position = Vector2(1554, 669)
 segment_count = 14
 segment_spacing = 10
 
-[node name="Border" type="Area2D" parent="." unique_id=763261735]
-script = ExtResource("9_82xsv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Border" unique_id=818629513]
-position = Vector2(981, -20)
-shape = SubResource("RectangleShape2D_tipki")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Border" unique_id=1779214169]
-position = Vector2(-19, 656)
-shape = SubResource("RectangleShape2D_85g3d")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Border" unique_id=265831863]
-position = Vector2(970.99994, 1317.9999)
-rotation = -3.1413152
-scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("RectangleShape2D_choun")
-one_way_collision_margin = 75.0
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Border" unique_id=2046052966]
-position = Vector2(1958, 629)
-shape = SubResource("RectangleShape2D_ya4ey")
-
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1361660211]
 stream = ExtResource("8_ycdy4")
 volume_db = -15.779
@@ -151,30 +129,50 @@ texture_progress = ExtResource("4_ycdy4")
 script = ExtResource("2_ycdy4")
 spawn_interval = 80.0
 
-[node name="Enemies" type="Node2D" parent="." unique_id=1734616070]
-
-[node name="Cir2" parent="Enemies" unique_id=944779128 instance=ExtResource("3_bt44k")]
+[node name="Cir2" parent="." unique_id=944779128 instance=ExtResource("3_bt44k")]
 position = Vector2(236, 902)
 
-[node name="Cir" parent="Enemies" unique_id=345563404 instance=ExtResource("3_bt44k")]
+[node name="Cir" parent="." unique_id=345563404 instance=ExtResource("3_bt44k")]
 position = Vector2(1070, 817)
 
-[node name="Cir3" parent="Enemies" unique_id=1010489695 instance=ExtResource("3_bt44k")]
+[node name="Cir3" parent="." unique_id=1010489695 instance=ExtResource("3_bt44k")]
 position = Vector2(359, 1016)
 
-[node name="Cir4" parent="Enemies" unique_id=1641857613 instance=ExtResource("3_bt44k")]
+[node name="Cir4" parent="." unique_id=1641857613 instance=ExtResource("3_bt44k")]
 position = Vector2(251, 292)
 
-[node name="Cir6" parent="Enemies" unique_id=1362744831 instance=ExtResource("3_bt44k")]
+[node name="Cir6" parent="." unique_id=1362744831 instance=ExtResource("3_bt44k")]
 position = Vector2(1041, 555)
 
-[node name="Cir7" parent="Enemies" unique_id=1123573741 instance=ExtResource("3_bt44k")]
+[node name="Cir7" parent="." unique_id=1123573741 instance=ExtResource("3_bt44k")]
 position = Vector2(1710, 118)
 
-[node name="Cir8" parent="Enemies" unique_id=1396358944 instance=ExtResource("3_bt44k")]
+[node name="Cir8" parent="." unique_id=1396358944 instance=ExtResource("3_bt44k")]
 position = Vector2(810, 492)
 
-[node name="Cir9" parent="Enemies" unique_id=102667498 instance=ExtResource("3_bt44k")]
+[node name="Cir9" parent="." unique_id=102667498 instance=ExtResource("3_bt44k")]
 position = Vector2(1565, 1034)
+
+[node name="Border" type="Area2D" parent="." unique_id=410890596 groups=["border"]]
+script = ExtResource("9_82xsv")
+
+[node name="top" type="CollisionShape2D" parent="Border" unique_id=33982375]
+position = Vector2(981, -20)
+shape = SubResource("RectangleShape2D_vjtdm")
+
+[node name="left" type="CollisionShape2D" parent="Border" unique_id=1939702252]
+position = Vector2(-19, 656)
+shape = SubResource("RectangleShape2D_bgw3c")
+
+[node name="bottom" type="CollisionShape2D" parent="Border" unique_id=138106818]
+position = Vector2(970.99994, 1317.9999)
+rotation = -3.1413152
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_lrvbd")
+one_way_collision_margin = 75.0
+
+[node name="right" type="CollisionShape2D" parent="Border" unique_id=1819939521]
+position = Vector2(1958, 629)
+shape = SubResource("RectangleShape2D_oqlok")
 
 [connection signal="body_entered" from="Border" to="Border" method="_on_body_entered"]

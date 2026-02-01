@@ -42,16 +42,16 @@ shader_parameter/roll_strength = 0.15
 shader_parameter/glow_strength = 0.25
 shader_parameter/glow_threshold = 0.65
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_brp6y"]
 size = Vector2(2122, 37)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgx0j"]
 size = Vector2(37, 1353)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_choun"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3t65"]
 size = Vector2(1973, 75)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ya4ey"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bon8i"]
 size = Vector2(75, 1339)
 
 [node name="Main" type="Node2D" unique_id=1294302721]
@@ -71,9 +71,9 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = -759.0
+offset_left = -664.0
 offset_top = 131.0
-offset_right = -759.0
+offset_right = -664.0
 offset_bottom = 131.0
 grow_horizontal = 2
 scale = Vector2(1, 0.88)
@@ -110,29 +110,6 @@ metadata/_edit_use_anchors_ = true
 [node name="Lasso" parent="." unique_id=729079496 instance=ExtResource("6_k3t65")]
 position = Vector2(1554, 669)
 segment_count = 200
-segment_spacing = 10
-
-[node name="Border" type="Area2D" parent="." unique_id=763261735]
-script = ExtResource("7_bon8i")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Border" unique_id=818629513]
-position = Vector2(981, -20)
-shape = SubResource("RectangleShape2D_tipki")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Border" unique_id=1779214169]
-position = Vector2(-19, 656)
-shape = SubResource("RectangleShape2D_85g3d")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Border" unique_id=265831863]
-position = Vector2(970.99994, 1317.9999)
-rotation = -3.1413152
-scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("RectangleShape2D_choun")
-one_way_collision_margin = 75.0
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Border" unique_id=2046052966]
-position = Vector2(1958, 629)
-shape = SubResource("RectangleShape2D_ya4ey")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1361660211]
 stream = ExtResource("8_hv08k")
@@ -157,77 +134,75 @@ texture_progress = ExtResource("12_b36k0")
 script = ExtResource("13_aacai")
 metadata/_edit_use_anchors_ = true
 
-[node name="Enemies" type="Node2D" parent="." unique_id=1734616070]
-
-[node name="Cir18" parent="Enemies" unique_id=1367136 instance=ExtResource("15_p0827")]
+[node name="Cir107" parent="." unique_id=1367136 instance=ExtResource("15_p0827")]
 position = Vector2(893, 1375)
 
-[node name="Cir" parent="Enemies" unique_id=852155759 instance=ExtResource("14_pggb5")]
+[node name="Cir108" parent="." unique_id=852155759 instance=ExtResource("14_pggb5")]
 position = Vector2(671, 232)
 speed = 20.0
 
-[node name="Cir3" parent="Enemies" unique_id=1393023067 instance=ExtResource("14_pggb5")]
+[node name="Cir109" parent="." unique_id=1393023067 instance=ExtResource("14_pggb5")]
 position = Vector2(830, 83)
 
-[node name="Cir4" parent="Enemies" unique_id=1671198241 instance=ExtResource("15_p0827")]
+[node name="Cir110" parent="." unique_id=1671198241 instance=ExtResource("15_p0827")]
 position = Vector2(305, 722)
 
-[node name="Cir5" parent="Enemies" unique_id=384472982 instance=ExtResource("15_p0827")]
+[node name="Cir111" parent="." unique_id=384472982 instance=ExtResource("15_p0827")]
 position = Vector2(301, 793)
 
-[node name="Cir6" parent="Enemies" unique_id=139913350 instance=ExtResource("15_p0827")]
+[node name="Cir112" parent="." unique_id=139913350 instance=ExtResource("15_p0827")]
 position = Vector2(304, 864)
 
-[node name="Cir7" parent="Enemies" unique_id=801397312 instance=ExtResource("15_p0827")]
+[node name="Cir113" parent="." unique_id=801397312 instance=ExtResource("15_p0827")]
 position = Vector2(303, 936)
 
-[node name="Cir8" parent="Enemies" unique_id=1041485826 instance=ExtResource("15_p0827")]
+[node name="Cir114" parent="." unique_id=1041485826 instance=ExtResource("15_p0827")]
 position = Vector2(457, 937)
 
-[node name="Cir9" parent="Enemies" unique_id=1966238663 instance=ExtResource("15_p0827")]
+[node name="Cir115" parent="." unique_id=1966238663 instance=ExtResource("15_p0827")]
 position = Vector2(372, 938)
 
-[node name="Cir10" parent="Enemies" unique_id=27227418 instance=ExtResource("14_pggb5")]
+[node name="Cir116" parent="." unique_id=27227418 instance=ExtResource("14_pggb5")]
 position = Vector2(1015, 223)
 
-[node name="Cir11" parent="Enemies" unique_id=1826470384 instance=ExtResource("14_pggb5")]
+[node name="Cir117" parent="." unique_id=1826470384 instance=ExtResource("14_pggb5")]
 position = Vector2(1196, 86)
 
-[node name="Cir12" parent="Enemies" unique_id=798632152 instance=ExtResource("14_pggb5")]
+[node name="Cir118" parent="." unique_id=798632152 instance=ExtResource("14_pggb5")]
 position = Vector2(1387, 232)
 
-[node name="Cir13" parent="Enemies" unique_id=2046335176 instance=ExtResource("14_pggb5")]
+[node name="Cir119" parent="." unique_id=2046335176 instance=ExtResource("14_pggb5")]
 position = Vector2(1596, 92)
 
-[node name="Cir14" parent="Enemies" unique_id=1255067821 instance=ExtResource("14_pggb5")]
+[node name="Cir120" parent="." unique_id=1255067821 instance=ExtResource("14_pggb5")]
 position = Vector2(1668, 268)
 
-[node name="Cir15" parent="Enemies" unique_id=1752382807 instance=ExtResource("14_pggb5")]
+[node name="Cir121" parent="." unique_id=1752382807 instance=ExtResource("14_pggb5")]
 position = Vector2(1856, 392)
 
-[node name="Cir16" parent="Enemies" unique_id=924778039 instance=ExtResource("14_pggb5")]
+[node name="Cir122" parent="." unique_id=924778039 instance=ExtResource("14_pggb5")]
 position = Vector2(1804, 170)
 
-[node name="Cir17" parent="Enemies" unique_id=424109695 instance=ExtResource("14_pggb5")]
+[node name="Cir123" parent="." unique_id=424109695 instance=ExtResource("14_pggb5")]
 position = Vector2(1848, 788)
 
-[node name="Cir2" parent="Enemies" unique_id=1180916362 instance=ExtResource("14_pggb5")]
+[node name="Cir124" parent="." unique_id=1180916362 instance=ExtResource("14_pggb5")]
 position = Vector2(520, 95)
 
-[node name="Cir2" parent="Enemies/Cir2" unique_id=1097951427 instance=ExtResource("14_pggb5")]
-position = Vector2(-139, 131)
-
-[node name="Cir2" parent="Enemies/Cir2/Cir2" unique_id=1041830469 instance=ExtResource("14_pggb5")]
-position = Vector2(-193, -138)
-
-[node name="Cir19" parent="Enemies" unique_id=944779128 instance=ExtResource("15_p0827")]
+[node name="Cir125" parent="." unique_id=944779128 instance=ExtResource("15_p0827")]
 position = Vector2(555, 738)
 
-[node name="Cir20" parent="Enemies" unique_id=1068031070 instance=ExtResource("15_p0827")]
+[node name="Cir126" parent="." unique_id=1068031070 instance=ExtResource("15_p0827")]
 position = Vector2(619, 740)
 
-[node name="Cir21" parent="Enemies" unique_id=364947526 instance=ExtResource("15_p0827")]
+[node name="Cir127" parent="." unique_id=364947526 instance=ExtResource("15_p0827")]
 position = Vector2(678, 737)
+
+[node name="Cir128" parent="." unique_id=1097951427 instance=ExtResource("14_pggb5")]
+position = Vector2(381, 226)
+
+[node name="Cir129" parent="." unique_id=1041830469 instance=ExtResource("14_pggb5")]
+position = Vector2(188, 88)
 
 [node name="Cir3" parent="." unique_id=400581086 instance=ExtResource("15_p0827")]
 position = Vector2(552, 883)
@@ -546,5 +521,27 @@ position = Vector2(1731, 983)
 
 [node name="Cir106" parent="." unique_id=1022092935 instance=ExtResource("14_pggb5")]
 position = Vector2(1301, 1066)
+
+[node name="Border" type="Area2D" parent="." unique_id=2017345169 groups=["border"]]
+script = ExtResource("7_bon8i")
+
+[node name="top" type="CollisionShape2D" parent="Border" unique_id=361420207]
+position = Vector2(981, -20)
+shape = SubResource("RectangleShape2D_brp6y")
+
+[node name="left" type="CollisionShape2D" parent="Border" unique_id=534988065]
+position = Vector2(-19, 656)
+shape = SubResource("RectangleShape2D_mgx0j")
+
+[node name="bottom" type="CollisionShape2D" parent="Border" unique_id=964737875]
+position = Vector2(970.99994, 1317.9999)
+rotation = -3.1413152
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_k3t65")
+one_way_collision_margin = 75.0
+
+[node name="right" type="CollisionShape2D" parent="Border" unique_id=538833417]
+position = Vector2(1958, 629)
+shape = SubResource("RectangleShape2D_bon8i")
 
 [connection signal="body_entered" from="Border" to="Border" method="_on_body_entered"]

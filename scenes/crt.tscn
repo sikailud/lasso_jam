@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dvw3ekhvasas7"]
+
+[node name="ColorRect" type="ColorRect" unique_id=443413125]
+offset_left = -59.0
+offset_top = -45.0
+offset_right = 2039.0
+offset_bottom = 1388.0
+color = Color(0.8156863, 0.8156863, 0.8156863, 1)

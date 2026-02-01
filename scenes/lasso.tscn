@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://82tn3xlmof4y" path="res://scripts/lasso.gd" id="1_rj0bj"]
 [ext_resource type="AudioStream" uid="uid://dafs30e1shltv" path="res://sounds/interact_connect_1.wav" id="2_0y65f"]
 [ext_resource type="AudioStream" uid="uid://dynp70wtyikc6" path="res://sounds/interact_fail.wav" id="3_0qehe"]
+[ext_resource type="Texture2D" uid="uid://ceqtjivsl63my" path="res://textures/lasso_head.png" id="4_0qehe"]
+[ext_resource type="Texture2D" uid="uid://xn78k1qy2ajo" path="res://textures/icon_mouse.png" id="5_jv0bb"]
+[ext_resource type="Texture2D" uid="uid://by3gdio5h01nl" path="res://textures/icon_mouse_trans.png" id="6_h4v07"]
 
 [sub_resource type="GDScript" id="GDScript_1us5d"]
 script/source = "extends CharacterBody2D
@@ -20,7 +23,21 @@ func kill() -> void:
 [sub_resource type="CircleShape2D" id="CircleShape2D_rj0bj"]
 radius = 3.0
 
-[node name="Lasso" type="Node2D" unique_id=729079496]
+[sub_resource type="SpriteFrames" id="SpriteFrames_wc3vm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_jv0bb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_h4v07")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Lasso" type="Node2D" unique_id=729079496 groups=["player"]]
 script = ExtResource("1_rj0bj")
 
 [node name="Head" type="CharacterBody2D" parent="." unique_id=1577729072 groups=["player"]]
@@ -44,6 +61,19 @@ pitch_scale = 2.65
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="Head" unique_id=1076281148]
 stream = ExtResource("3_0qehe")
 
+[node name="LassoHead" type="Sprite2D" parent="Head" unique_id=704694876]
+z_index = 999
+position = Vector2(10, 2.3283064e-10)
+rotation = 1.5704074
+scale = Vector2(0.26148614, 0.26148614)
+texture = ExtResource("4_0qehe")
+
 [node name="Body" type="Line2D" parent="." unique_id=601508475]
 z_index = 99
 texture_filter = 1
+
+[node name="MouseHint" type="AnimatedSprite2D" parent="." unique_id=682852916]
+position = Vector2(0, 112.99999)
+scale = Vector2(0.88896877, 0.88896877)
+sprite_frames = SubResource("SpriteFrames_wc3vm")
+frame_progress = 0.24204114

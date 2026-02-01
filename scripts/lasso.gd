@@ -4,8 +4,8 @@ extends Node2D
 @export var segment_spacing: int = 15
 @export var move_speed: float = 180.0
 @export var turn_speed: float = 4.5
-@export var collision_radius: float = 16.0
-@export var tail_detect_range: float = 70.0
+@export var collision_radius: float = 12.0
+@export var tail_detect_range: float = 64.0
 @export var addduoshao: int = 5
 
 @onready var head: CharacterBody2D = $Head
@@ -15,6 +15,9 @@ extends Node2D
 @onready var connect_sound: AudioStreamPlayer2D = $Head/ConnectSound
 @onready var death_sound: AudioStreamPlayer2D = $Head/DeathSound
 @onready var ye_sound: AudioStreamPlayer2D = $Head/YeSound
+@onready var mouse_hint: AnimatedSprite2D = $MouseHint
+
+var tail_sprite: Sprite2D
 
 enum State { SNAKE, LASSO }
 var current_state: State = State.SNAKE
@@ -27,9 +30,13 @@ var invincible_time: float = 1.0
 var body_collider: Area2D
 
 func _ready() -> void:
+  tail_sprite = Sprite2D.new()
+  tail_sprite.texture = load("res://textures/lasso_tail.png")
+  add_child(tail_sprite)
   Global.player = self
   body_collider = Area2D.new()
   generate_body()
+  mouse_hint.hide()
 
 func _process(delta: float) -> void:
   if segments.size() <= 3:
@@ -49,16 +56,16 @@ func generate_body() -> void:
   body.width = collision_radius * 1.2
   body.joint_mode = Line2D.LINE_JOINT_SHARP
 
-  body_collider = Area2D.new()
-  body_collider.add_to_group("player")
-  body_collider.collision_layer = 2
-  body_collider.collision_mask = 0
-  body_collider.area_entered.connect(func (a: Area2D) -> void:
-    if a.is_in_group("enemy"):
-      remove_segment(4)
-  )
-
-  add_child(body_collider)
+   #body_collider = Area2D.new()
+   #body_collider.add_to_group("player")
+   #body_collider.collision_layer = 2
+   #body_collider.collision_mask = 0
+   #body_collider.area_entered.connect(func (a: Area2D) -> void:
+     #if a.is_in_group("enemy"):
+       #remove_segment(4)
+   #)
+#
+   #add_child(body_collider)
   
   var spacing_distance: float = 2.0
   for i: int in range(segment_count * segment_spacing + 10):
@@ -102,10 +109,17 @@ func process_snake(delta: float) -> void:
   var head_to_tail: Vector2 = segments[-1] - head.global_position
   if head_to_tail.length() <= tail_detect_range:
     Global.title.start_blinking() 
-    start_blinking() 
+    start_blinking()
+    if Global.hintleduoshaoci < 3:
+      mouse_hint.show()
     if Input.is_action_just_pressed("down"):
+      Global.hintleduoshaoci += 1
       current_state = State.LASSO
       play_connect_sound()
+      Global.camera.shake(5, 0.2)
+  else:
+    mouse_hint.hide()
+    # get_tree().create_timer(1).timeout.connect(func() -> void: mouse_hint.hide())
   
   if check_self_collision() && !is_invincible:
     on_death()
@@ -157,7 +171,7 @@ func invi(time: float) -> void:
 
 func check_self_collision() -> bool:
   var skip_segments: int = 4
-  var skip_segments_at_end: int = 3
+  var skip_segments_at_end: int = 2
   for i: int in range(skip_segments, segments.size() - skip_segments_at_end):
     var distance: float = head.global_position.distance_to(segments[i])
     if distance < collision_radius * 1.2:
@@ -166,7 +180,7 @@ func check_self_collision() -> bool:
 
 func on_death() -> void:
   var particle: GPUParticles2D
-  if is_alive == true:
+  if is_alive:
     particle = vanish_particle.instantiate()
     add_child(particle)
     particle.global_position = head.global_position
@@ -176,10 +190,7 @@ func on_death() -> void:
     particle.show()
     play_death_sound()
   is_alive = false
-
-  get_tree().create_timer(3.0).timeout.connect(func() -> void:
-    get_tree().reload_current_scene()
-  )
+  get_tree().create_timer(2).timeout.connect(get_tree().reload_current_scene)
 
 func play_death_sound() -> void:
   Global.camera.shake(20, 0.35)
@@ -275,3 +286,14 @@ func apply_cosmetics() -> void:
 
     if i < collision_shapes.size():
       collision_shapes[i].global_position = segments[i]
+
+  var tail_position: Vector2 = segments[-1]
+  var tail_direction: Vector2 = (segments[-1] - segments[-2]).normalized()
+  var tail_rotation: float = tail_direction.rotated(-PI / 2).angle()
+  tail_sprite.scale = Vector2(0.28, 0.28)
+  tail_sprite.rotation = tail_rotation
+  tail_sprite.global_position = tail_position + tail_direction * 9
+
+  mouse_hint.global_position = head.global_position + Vector2.DOWN * 80
+  if !mouse_hint.is_playing():
+    mouse_hint.play()
