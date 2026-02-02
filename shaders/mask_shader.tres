@@ -4,6 +4,6 @@
 
 [resource]
 shader = ExtResource("1_unf44")
+shader_parameter/size = 32.0
 shader_parameter/color1 = Color(0.8, 0.8, 0.8, 1)
 shader_parameter/color2 = Color(0.6, 0.6, 0.6, 1)
-shader_parameter/checker_size = 8.0

@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://cramoqjh2t2v1"]
+
+[ext_resource type="Shader" uid="uid://bfxgsj7qtpdxy" path="res://shaders/crt.gdshader" id="5_f2ri3"]
+[ext_resource type="AudioStream" uid="uid://dukuk2e3do4a6" path="res://sounds/CDFK.wav" id="7_rcw3v"]
+[ext_resource type="Script" uid="uid://cxy8wuwnscpgl" path="res://scripts/camera.gd" id="8_ho1yv"]
+[ext_resource type="Texture2D" uid="uid://bhyi0kaa3hmp8" path="res://textures/A4 - 3.png" id="9_3t5n2"]
+[ext_resource type="AudioStream" uid="uid://bs77re35dvlsg" path="res://sounds/interact_shortcut.wav" id="9_ndbb7"]
+[ext_resource type="Texture2D" uid="uid://de35fy2jc628a" path="res://textures/border_bg.png" id="10_2essh"]
+[ext_resource type="Texture2D" uid="uid://br4a2a5pfldpe" path="res://textures/border_fg.png" id="11_ny68a"]
+[ext_resource type="Script" uid="uid://byecmeec4mncb" path="res://scripts/countdown.gd" id="12_ra7rw"]
+[ext_resource type="Script" uid="uid://cxjrfniriacj8" path="res://scripts/border.gd" id="16_7qnd8"]
+
+[sub_resource type="GDScript" id="GDScript_xn6mk"]
+script/source = "extends Node2D
+
+const FILE_BEGIN = \"res://levels/level_\"
+const MAX_SCENE = 6
+
+func _process(_delta: float) -> void:
+  if Input.is_action_just_pressed(\"down\"):
+    if !$LevelChangeSound.playing: $LevelChangeSound.play()
+    var next_level_path = \"res://levels/level_1.tscn\"
+    get_tree().change_scene_to_file(next_level_path)
+  if Input.is_action_just_pressed(\"ui_left\"):
+    go_to_previous_level()
+  if Input.is_action_just_pressed(\"ui_right\"):
+    go_to_next_level()
+
+func go_to_next_level():
+  var current_scene_file = get_tree().current_scene.scene_file_path
+  var next_level_number = current_scene_file.to_int() + 1
+  if next_level_number > 6:
+    return
+  if !$LevelChangeSound.playing: $LevelChangeSound.play()
+  var next_level_path = FILE_BEGIN + str(next_level_number) + \".tscn\"
+  get_tree().change_scene_to_file(next_level_path)
+
+func go_to_previous_level():
+  var current_scene_file = get_tree().current_scene.scene_file_path
+  var next_level_number = current_scene_file.to_int() - 1
+  if next_level_number < 1:
+    return
+  if !$LevelChangeSound.playing: $LevelChangeSound.play()
+  var next_level_path = FILE_BEGIN + str(next_level_number) + \".tscn\"
+  get_tree().change_scene_to_file(next_level_path)
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eb6dy"]
+shader = ExtResource("5_f2ri3")
+shader_parameter/brightness = 1.02
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 1.1650000553375
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.0350000016625
+shader_parameter/corner_soften = 0.08400000399
+shader_parameter/vignette = 0.2290000108775
+shader_parameter/scanline_strength = 0.6790000322525
+shader_parameter/scanline_density = 1.15
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 1.0
+shader_parameter/chroma_offset_px = 1.6
+shader_parameter/luma_smear_px = 2.2
+shader_parameter/jitter_px = 1.8
+shader_parameter/wobble_px = 1.5
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 0.25
+shader_parameter/glow_threshold = 0.65
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_brp6y"]
+size = Vector2(2122, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgx0j"]
+size = Vector2(37, 1353)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3t65"]
+size = Vector2(1973, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bon8i"]
+size = Vector2(75, 1339)
+
+[node name="Main" type="Node2D" unique_id=1294302721]
+script = SubResource("GDScript_xn6mk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1496245637]
+offset_left = -59.0
+offset_top = -45.0
+offset_right = 2039.0
+offset_bottom = 1388.0
+color = Color(0.8156863, 0.8156863, 0.8156863, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1420072994]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=930181842]
+material = SubResource("ShaderMaterial_eb6dy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1361660211]
+stream = ExtResource("7_rcw3v")
+volume_db = -15.779
+autoplay = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1142239590]
+offset = Vector2(960, 640)
+script = ExtResource("8_ho1yv")
+
+[node name="LevelChangeSound" type="AudioStreamPlayer" parent="." unique_id=1614799747]
+stream = ExtResource("9_ndbb7")
+autoplay = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1435920775]
+offset_right = 1920.0
+offset_bottom = 1280.0
+step = 0.001
+fill_mode = 4
+texture_under = ExtResource("10_2essh")
+texture_progress = ExtResource("11_ny68a")
+script = ExtResource("12_ra7rw")
+metadata/_edit_use_anchors_ = true
+
+[node name="Border" type="Area2D" parent="." unique_id=2017345169 groups=["border"]]
+script = ExtResource("16_7qnd8")
+
+[node name="top" type="CollisionShape2D" parent="Border" unique_id=361420207]
+position = Vector2(981, -20)
+shape = SubResource("RectangleShape2D_brp6y")
+
+[node name="left" type="CollisionShape2D" parent="Border" unique_id=534988065]
+position = Vector2(-19, 656)
+shape = SubResource("RectangleShape2D_mgx0j")
+
+[node name="bottom" type="CollisionShape2D" parent="Border" unique_id=964737875]
+position = Vector2(970.99994, 1317.9999)
+rotation = -3.1413152
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_k3t65")
+one_way_collision_margin = 75.0
+
+[node name="right" type="CollisionShape2D" parent="Border" unique_id=538833417]
+position = Vector2(1958, 629)
+shape = SubResource("RectangleShape2D_bon8i")
+
+[node name="A43" type="Sprite2D" parent="." unique_id=154903373]
+position = Vector2(966, 650.00006)
+scale = Vector2(0.31, 0.31)
+texture = ExtResource("9_3t5n2")
+
+[connection signal="body_entered" from="Border" to="Border" method="_on_body_entered"]

@@ -54,7 +54,7 @@ size = Vector2(1973, 75)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52a3b"]
 size = Vector2(75, 1339)
 
-[node name="Main" type="Node2D" unique_id=1294302721]
+[node name="Main2" type="Node2D" unique_id=1294302721]
 script = ExtResource("1_vru0x")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1496245637]

@@ -132,7 +132,6 @@ func process_lasso(_delta: float) -> void:
       if b.is_in_group("player") && area.player_exited: 
         on_death()
       elif b.is_in_group("enemy"):
-        b.kill()
         add_segment(addduoshao)
   )
 
