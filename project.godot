@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Lasso"
+config/name="Lasso (jam version)"
 run/main_scene="uid://dwvglwhyb1v6y"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
