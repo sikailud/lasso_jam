@@ -6,7 +6,6 @@ var direction: Vector2 = Vector2.DOWN
 var budong: PackedScene = preload("res://scenes/cir_budong.tscn")
 
 func _ready() -> void:
-	Global.quota += 1
 	body_entered.connect(_on_body_entered)
 	direction = get_new_direction()
 
@@ -34,6 +33,3 @@ func _on_area_entered(area: Area2D) -> void:
 
 func die() -> void:
 	queue_free()
-
-func _exit_tree() -> void:
-	Global.quota -= 1

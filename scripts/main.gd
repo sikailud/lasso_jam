@@ -4,7 +4,8 @@ const FILE_BEGIN = "res://levels/level_"
 const MAX_SCENE = 6
 
 func is_finished() -> bool:
-	return Global.quota <= 0
+	var quota: int = get_tree().get_node_count_in_group("enemy")
+	return quota <= 0
 
 func _ready() -> void:
 	Global.countdown.on_cycle_end.connect(func() -> void:

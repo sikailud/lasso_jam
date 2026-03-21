@@ -23,9 +23,6 @@ Global="*uid://dpxs6ubwicx0r"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1280
-window/size/resizable=false
-window/size/borderless=true
-window/size/always_on_top=true
 window/stretch/mode="canvas_items"
 
 [global_group]
