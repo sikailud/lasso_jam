@@ -129,7 +129,6 @@ fill_mode = 4
 texture_under = ExtResource("11_uhmd0")
 texture_progress = ExtResource("12_8c4vb")
 script = ExtResource("13_gu0mu")
-spawn_interval = 50.0
 
 [node name="Border" type="Area2D" parent="." unique_id=1802080684 groups=["border"]]
 script = ExtResource("7_52a3b")
